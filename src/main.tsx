@@ -1,3 +1,4 @@
+import { GettingStarted, PlanIllustration } from './getting-started.tsx';
 import { SalesDesk, SignIn, StudioBrand, TeamSettings, type StudioUser } from './studio-access.tsx';
 import { MediaFilename } from './media-filename.tsx';
 import { MapLibrarySettings } from './map-library-settings.tsx';
@@ -67,6 +68,9 @@ function StudioHome({ user, onSignOut }: { user: StudioUser; onSignOut(): Promis
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [openingBackup, setOpeningBackup] = useState(false);
+  const [guide, setGuide] = useState(false);
+  const [openingDemo, setOpeningDemo] = useState(false);
+  const [demoError, setDemoError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -77,8 +81,8 @@ function StudioHome({ user, onSignOut }: { user: StudioUser; onSignOut(): Promis
     return () => controller.abort();
   }, []);
 
-  async function openBackup(file: File) {
-    if (!canLeave()) return;
+  async function openBackup(file: File, reportError = setError) {
+    if (!canLeave()) return false;
     setOpeningBackup(true);
     setError('');
     try {
@@ -89,8 +93,24 @@ function StudioHome({ user, onSignOut }: { user: StudioUser; onSignOut(): Promis
       setCreating(false);
       setDraftOpen(false);
       setCurrent(project.id);
-    } catch (error) { setError(errorMessage(error)); }
+      return true;
+    } catch (error) { reportError(errorMessage(error)); return false; }
     finally { setOpeningBackup(false); }
+  }
+
+  async function openDemo() {
+    setOpeningDemo(true);
+    setDemoError('');
+    try {
+      const response = await fetch('/demo/Juniper-Court.tour-project.zip');
+      if (!response.ok) throw new Error('The sample project is unavailable.');
+      const file = new File([await response.blob()], 'Juniper-Court.tour-project.zip', { type: 'application/zip' });
+      if (await openBackup(file, message => { setDemoError(message); setError(message); })) setGuide(false);
+    } catch (reason) {
+      const message = errorMessage(reason);
+      setDemoError(message);
+      setError(message);
+    } finally { setOpeningDemo(false); }
   }
 
   async function create(towers: Structure) {
@@ -124,6 +144,7 @@ function StudioHome({ user, onSignOut }: { user: StudioUser; onSignOut(): Promis
       <StudioBrand />
       <div className="button-row studio-account-actions">
         <span className="studio-identity"><strong>{user.name}</strong><small>{user.role === 'admin' ? 'Administrator' : user.role === 'editor' ? 'Editor' : 'Sales'}</small></span>
+        <button type="button" onClick={() => { setDemoError(''); setGuide(true); }}>Getting started</button>
         <button aria-pressed={account} onClick={() => {
           if (canLeave()) { setAccount(value => !value); setTeam(false); setCreating(false); }
         }}>Account</button>
@@ -186,10 +207,22 @@ function StudioHome({ user, onSignOut }: { user: StudioUser; onSignOut(): Promis
           setProjects(items => items.filter(item => item.id !== id));
           setCurrent(current => current === id ? '' : current);
         }} /> :
-        <section className="panel blank studio-welcome"><h1>Project studio</h1>
-          <p>{user.role === 'sales' ? 'Assigned projects will appear in the project list.' : 'Select a project to open its editor, or create a new one.'}</p>
+        <section className="panel studio-welcome">
+          <div className="welcome-intro">
+            <h1>{user.role === 'sales' ? 'Your sales workspace' : 'Build your property tour'}</h1>
+            <p>{user.role === 'sales' ? 'Assigned projects will appear in the project list.' :
+              'Upload property plans, link them to live inventory, and preview what buyers will see.'}</p>
+            <div className="button-row welcome-actions">
+              {user.role === 'admin' && <button type="button" className="primary" disabled={openingDemo || openingBackup}
+                onClick={() => void openDemo()}>{openingDemo ? 'Opening sample…' : 'Open sample project'}</button>}
+              <button type="button" onClick={() => { setDemoError(''); setGuide(true); }}>Read the guide</button>
+            </div>
+          </div>
+          {user.role !== 'sales' && <PlanIllustration />}
         </section>}
     </main>
+    {guide && <GettingStarted role={user.role} onClose={() => setGuide(false)} onDemo={() => void openDemo()}
+      demoBusy={openingDemo || openingBackup} error={demoError} />}
   </div>;
 }
 
@@ -702,7 +735,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
     try {
       syncInventory(await api<Section[]>(path + '/inventory', json('PUT', { apartments: ids, status })));
       return true;
-    } catch (error) { setError(errorMessage(error)); return false; }
+    } catch (error) { reportError(errorMessage(error)); return false; }
     finally { setPending(null); }
   }
 
@@ -717,7 +750,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
         return saved ? { ...item, apartmentType: saved.apartmentType, apartmentSizeSqFt: saved.apartmentSizeSqFt, apartmentPrice: saved.apartmentPrice } : item;
       }) });
       return true;
-    } catch (error) { setError(errorMessage(error)); return false; }
+    } catch (error) { reportError(errorMessage(error)); return false; }
     finally { setPending(null); }
   }
 
@@ -730,7 +763,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
         item.id === saved.id ? { ...item, towerDetails: saved.towerDetails } : item) });
       setUploadMessage('Tower details saved.');
       return true;
-    } catch (error) { setError(errorMessage(error)); return false; }
+    } catch (error) { reportError(errorMessage(error)); return false; }
     finally { setBusy(false); }
   }
 
@@ -1043,7 +1076,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
       setTowerNotice(message);
       setUploadMessage(message);
       return true;
-    } catch (error) { setError(errorMessage(error)); return false; }
+    } catch (error) { reportError(errorMessage(error)); return false; }
     finally { setBusy(false); }
   }
 
@@ -1225,7 +1258,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
                 const updated = await api<Section>(path + '/sections/' + scene + '/name', json('PUT', { name }));
                 setProject(current => current && { ...current, sections: current.sections.map(item => item.id === scene ? updated : item) });
                 return true;
-              } catch (error) { setError(errorMessage(error)); return false; }
+              } catch (error) { reportError(errorMessage(error)); return false; }
               finally { setBusy(false); }
             }}
             setVideoEnd={changeVideoEnd}
@@ -1253,7 +1286,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
                 sections: [...current.sections.filter(scene => !changed.has(scene.id)), ...result.scenes] });
               setTowerNotice('Starting view saved. Upload images or videos to make starting views available to visitors.');
               return true;
-            } catch (error) { setError(errorMessage(error)); return false; }
+            } catch (error) { reportError(errorMessage(error)); return false; }
             finally { setBusy(false); }
           }} />
           <MapLibrarySettings library={project.mapLibrary}
@@ -1545,7 +1578,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
                 result.outlineCount + (result.outlineCount === 1 ? ' apartment outline.' : ' apartment outlines.') +
                 (result.skippedFloors ? ' Skipped ' + result.skippedFloors + ' with different existing plans.' : ''));
               return true;
-            } catch (error) { setError(errorMessage(error)); return false; }
+            } catch (error) { reportError(errorMessage(error)); return false; }
             finally { setBusy(false); }
           }} />}
         {base?.kind === 'Tower' && <TowerTools key={'tower-settings-' + base.id} tower={base} busy={busy}

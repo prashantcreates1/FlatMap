@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { join } from 'node:path';
+import { writeFile } from 'node:fs/promises';
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -84,6 +85,13 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
         assert.equal(await run('innerWidth'), width, view + ' viewport widened beyond its target');
         assert.ok(await run('document.documentElement.scrollWidth<=innerWidth+1'), view + ' overflow at ' + width + '×' + height);
       }
+    }
+    async function savePreview(filename) {
+      const output = process.env.STUDIO_AUDIT_SCREENSHOTS;
+      if (!output) return;
+      await send('Runtime.evaluate', { expression: 'document.fonts.ready', awaitPromise: true });
+      const image = await send('Page.captureScreenshot', { format: 'png' });
+      await writeFile(join(output, filename), Buffer.from(image.data, 'base64'));
     }
     async function signIn({ username, password }) {
       await until('!!' + selector('input[name=username]'));
@@ -268,6 +276,9 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await widths('Public enquiry dialog');
 
     await send('Page.navigate', { url: origin });
+    await until('!!' + selector('#auth-intro-heading'));
+    await widths('Sign-in');
+    await savePreview('FlatMap-Sign-In.png');
     await signIn(salesLogin);
     await until('!!' + selector('.sales-unit-grid button'));
     await widths('Sales inventory');
@@ -278,6 +289,14 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await click(button('Sign out'));
 
     await signIn(adminLogin);
+    await click(button('Getting started'));
+    await until('!!' + selector('.studio-guide[open]'));
+    await widths('Getting started guide');
+    await savePreview('FlatMap-Getting-Started.png');
+    await click(button('Open sample project'));
+    await until(`!document.querySelector('.studio-guide[open]') &&
+      document.querySelector('.studio-project-name h1')?.textContent === 'Juniper Court Demo'`);
+    await widths('Sample project editor');
     await click(button('Team access'));
     await until('!!' + selector('.team-members button'));
     await click(selector('.team-members button'));

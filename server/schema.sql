@@ -131,3 +131,5 @@ CREATE INDEX IF NOT EXISTS apartment_requests_project_order_idx ON apartment_req
 CREATE INDEX IF NOT EXISTS studio_sessions_expiry_idx ON studio_sessions (expires_at);
 DROP INDEX IF EXISTS apartment_open_block_email_idx;
 ALTER TABLE apartment_requests DROP CONSTRAINT IF EXISTS apartment_requests_project_id_apartment_id_email_key;
+
+ALTER TABLE projects ALTER COLUMN appearance SET DEFAULT '{"style":"glass","accent":"#a9baff","panel":"#141f37","roadArrow":"chevron","landmark":"building"}'::jsonb;

@@ -4,6 +4,8 @@ Created by Prashant Nighojakar.
 
 [Judge guide](JUDGE-GUIDE.md) | [Codex Evidence Pack](CODEX-EVIDENCE.md)
 
+New to FlatMap? Select **Getting started** after signing in. Administrators can choose **Open sample project** to import the bundled Juniper Court example with fictional floor plans and inventory.
+
 A local Windows studio for turning real estate renders and floor plans into interactive project previews. The editor uses React, TypeScript and Vite. Fastify serves the API, PostgreSQL stores projects and hotspots, and uploaded media is stored on disk.
 
 ## Windows executable

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { PlanIllustration } from './getting-started.tsx';
 import { api, errorMessage, json } from './api.ts';
 import type { Project, ProjectDetail, Section } from '../shared/model.ts';
 import { defaultInventoryPalette } from '../shared/model.ts';
@@ -12,7 +13,7 @@ export type StudioUser = {
 export function StudioBrand() {
   return <div className="brand studio-brand">
     <img src="/brand/flatmap.png" alt="" width="40" height="40" />
-    <span className="studio-brand-text"><strong>FlatMap</strong><small>By Prashant Nighojakar</small></span>
+    <div className="studio-brand-text"><strong>FlatMap</strong><small>By Prashant Nighojakar</small></div>
   </div>;
 }
 
@@ -20,9 +21,20 @@ export function SignIn({ setup, onSignIn }: { setup: boolean; onSignIn(user: Stu
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   return <main className="studio-auth">
-    <section className="panel structure-form account-panel">
-    <StudioBrand />
-    <h1>{setup ? 'Set up the studio administrator' : 'Sign in to the studio'}</h1>
+    <div className="studio-auth-grid">
+      <section className="auth-intro" aria-labelledby="auth-intro-heading">
+        <StudioBrand />
+        <div className="auth-intro-copy">
+          <h1 id="auth-intro-heading">Your floor plans.<br />Your live inventory.</h1>
+          <p>Turn property plans into interactive tours. Show buyers which flats are available and manage sales requests in the same studio.</p>
+        </div>
+        <PlanIllustration />
+      </section>
+      <section className="panel structure-form account-panel" aria-labelledby="account-heading">
+        <div className="account-panel-heading">
+          <h2 id="account-heading">{setup ? 'Create your admin account' : 'Sign in to FlatMap'}</h2>
+          <p>{setup ? 'This account manages your local studio, projects, and team.' : 'Open your projects and continue where you left off.'}</p>
+        </div>
     <form onSubmit={async event => {
       event.preventDefault();
       setBusy(true); setError('');
@@ -37,10 +49,12 @@ export function SignIn({ setup, onSignIn }: { setup: boolean; onSignIn(user: Stu
       <label>Username<input name="username" autoComplete="username" required maxLength={100} /></label>
       <label>Password<input type="password" name="password" autoComplete={setup ? 'new-password' : 'current-password'}
         {...(setup ? { minLength: 12 } : {})} maxLength={128} required /></label>
+      {setup && <p className="password-hint">Use at least 12 characters for your password.</p>}
       <button className="primary" disabled={busy}>{setup ? 'Create administrator' : 'Sign in'}</button>
     </form>
-    {error && <p role="alert">{error}</p>}
-    </section>
+    {error && <p role="alert" className="auth-error">{error}</p>}
+      </section>
+    </div>
   </main>;
 }
 

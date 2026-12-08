@@ -7,6 +7,7 @@ import { defaultProjectAppearance } from '../shared/model.ts';
 import type { ProjectAppearance } from '../shared/model.ts';
 
 const themes = [
+  { name: 'Blueprint', panel: '#141f37', accent: '#a9baff' },
   { name: 'Coastal', panel: '#10212b', accent: '#bce9da' },
   { name: 'Warm bronze', panel: '#30251f', accent: '#f4c497' },
   { name: 'Slate blue', panel: '#1d2940', accent: '#bacfff' },

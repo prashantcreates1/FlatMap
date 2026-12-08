@@ -274,7 +274,7 @@ export const projectAppearanceInput = z.object({
 }).strict();
 export type ProjectAppearance = z.infer<typeof projectAppearanceInput>;
 export const defaultProjectAppearance: ProjectAppearance = {
-  style: 'glass', accent: '#bce9da', panel: '#10212b', roadArrow: 'chevron', landmark: 'building',
+  style: 'glass', accent: '#a9baff', panel: '#141f37', roadArrow: 'chevron', landmark: 'building',
   roadOpacity: 95, roadWidth: 5, arrowSpeed: 100, arrowSize: 100, compassSize: 100, compassPlacement: 'bottom-right',
   sceneTransition: 'zoom', sceneTransitionMs: 350,
 };
