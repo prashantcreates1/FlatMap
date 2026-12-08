@@ -5,3 +5,7 @@ dist/
 *.log
 
 /release/
+
+.env.*
+*.sql.gz
+*.backup
