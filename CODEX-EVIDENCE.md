@@ -1,40 +1,49 @@
 # FlatMap Codex Evidence Pack
 
-## Submission status
+**Creator** Prashant Nighojakar
 
-This pack documents the existing local Hashtag Property Studio baseline reviewed on 8 December 2026 for the proposed FlatMap entry. The original source folder contained no Git repository. The baseline commit dates the import and does not date the original development. Workshop attendance, the personal submission window, and the organizer's treatment of prior work remain unverified. Refer to the workshop materials for the exact names, order, and required artifacts for the eight stages. The working stage map below uses provisional names for the six middle stages.
+**Project** Interactive real estate inventory, availability, and sales request management
 
-## Lifecycle evidence
+**Review date** 9 December 2026, India time
 
-| Stage | Evidence in the baseline | Next evidence to collect during the challenge |
-| --- | --- | --- |
-| 1. Understand | [README](README.md) describes unit availability, role-specific requests, and buyer enquiries. The original user research is unavailable. | Record a real example of a stale availability update or disputed attribution and define success criteria. |
-| 2. Plan | [Architecture](ARCHITECTURE.md) documents the authoring roadmap and a small acceptance project. | Capture the scope decision and acceptance criteria for booking and verified partner attribution. |
-| 3. Design | [Schema](server/schema.sql), [shared model](shared/model.ts), and [architecture](ARCHITECTURE.md) document stable inventory records and per-render geometry. | Capture booking states, actor permissions, and the rule for resolving competing claims. |
-| 4. Implement | [Editor](src/main.tsx), [API](server/index.ts), [viewer](server/viewer.ts), and [access controls](server/auth.ts) implement the local studio, public tour and request workflow. | Link challenge-period commits and the Codex turns used to implement the chosen scope. |
-| 5. Test | [Release audit](scripts/audit-release.mjs) includes concurrent approval, sales visibility, media, and backup checks. [Browser audit](scripts/audit-browser.mjs) contains browser checks. A clean dependency install and production build passed with dependency annotation and bundle-size warnings. The full PostgreSQL and Chrome audit passed, including role and session checks, public tour navigation, enquiry attribution, competing admin approvals, release and rebooking, backup restore, and four responsive viewport sizes. | Attach challenge-period audit and demo results for the new workflow. |
-| 6. Review | [Architecture and reference audit](ARCHITECTURE.md) is available. Original code review records are unavailable. | Record findings, fixes, and verification for authorization, inventory consistency, and customer-data handling. |
-| 7. Ship | [Windows packaging script](scripts/build-windows.ps1) and [run instructions](README.md) exist. The original Windows executable passed its `--fresh-smoke-test` on 8 December 2026 with exit code 0. The test used a temporary profile and database. The renamed FlatMap Windows executable also passed first-launch smoke testing with exit code 0. | Attach the runnable preview in the submission and rerun the clean-profile check after challenge work. |
-| 8. Automate | Existing scripts bootstrap PostgreSQL and run build and release checks. An automated hold expiry workflow is not demonstrated by the baseline. | Demonstrate one challenge-period automation and its verification. |
+Start with the [judge guide](JUDGE-GUIDE.md), [public commit history](https://github.com/prashantcreates1/FlatMap/commits/main/), and [runnable Windows preview](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview).
 
-## Codex models and reasoning settings
+## Eligibility and provenance
 
-The owner reports building the baseline with Codex. No matching original build-session metadata was verified in the accessible local records reviewed. Model IDs, reasoning settings and task-level capability usage for original development are **unverified**. An unrelated or current audit session cannot establish which models built the original app.
+The owner built the original studio locally using Codex, according to the owner. The supplied folder had no Git history. [Baseline import](https://github.com/prashantcreates1/FlatMap/commit/424a3af) records the point at which existing source entered the public history. Subsequent commits record branding, performance, security, and judge-demo work. Workshop attendance, the entrant's one-month window, and the organizer's treatment of pre-existing code are unverified. The first and last lifecycle names come from the challenge material provided by the entrant. The six intermediate labels are provisional until the workshop guide is available.
 
-The 8 December 2026 preparation session records `gpt-6.2-sol` at `low` effort for repository inspection, build verification and evidence preparation. This entry documents the current audit only. The record does not expose the original model selection decisions.
+## Lifecycle coverage and depth · 30 points
 
-For each new challenge task record the date, lifecycle stage, task, Codex capability, model ID, effort as shown by the session, reason for that choice, outcome, and links to the commit and verification artifact. Use a redacted excerpt or metadata record as provenance. Add historical entries only when original session evidence is available.
+| Stage | Decision and linked evidence |
+| --- | --- |
+| 1. Understand | Developers, sales teams, and buyers need a shared view of availability. Sales also need a traceable request when two people want the same flat. The problem comes from the entrant's description. External interviews, incident counts, and measured time savings are unavailable. |
+| 2. Plan | Scope the judged scenario to one apartment. A visitor can see its state, a salesperson can request a block, and an admin's approval changes the state for all views. The [judge guide](JUDGE-GUIDE.md) describes the observable outcome. |
+| 3. Design | Keep stable apartment records separate from per-render outlines so the same flat status can appear on multiple views. The approval transaction locks the unit before reviewing the request to serialize competing approvals. See the [architecture](ARCHITECTURE.md), [schema](server/schema.sql), and [API](server/index.ts). |
+| 4. Implement | The [viewer](server/viewer.ts), [editor](src/workspace.tsx), and [access controls](server/auth.ts) work together. The [performance and hardening commit](https://github.com/prashantcreates1/FlatMap/commit/7535808) shows the later work. The [demo generator](scripts/demo-project.mjs) builds fictional inventory through the standard APIs. |
+| 5. Test | The [release audit](scripts/audit-release.mjs) covers role permissions, media, enquiry attribution, two competing approvals, release and rebooking, and backup restore. The [browser audit](scripts/audit-browser.mjs) exercises user flows at seven viewport sizes. Chrome and Edge audits passed on the 0.1.2 candidate. The synthetic project also passed export, re-import, anonymous manifest, status, outline, and media checks. |
+| 6. Review | Review found that the scene editor loaded during sign-in, API response caching needed a default, and the video range parser accepted oversized numerical bounds. The [hardening commit](https://github.com/prashantcreates1/FlatMap/commit/7535808) shows the changes and regression checks. |
+| 7. Ship | The [Windows packaging script](scripts/build-windows.ps1) documents the build. The 0.1.2 Windows x64 executable passed a fresh-profile smoke test with exit code 0. SHA-256 of `FlatMap-0.1.2.exe` is `2e7517ee79fdfe7bb91cc875fc77fa98c7f71d9528bdb29dbb0d87d88ed4536e`. |
+| 8. Automate | The [release audit](scripts/audit-release.mjs) starts an isolated app, exercises it, and cleans up the test schema. With `STUDIO_DEMO_OUTPUT` set to a new file path, it also generates and verifies the [synthetic judge scenario](scripts/demo-project.mjs) before writing the backup. |
 
-## Scope demonstrated by the existing app
+## Codex capability use and fit · 25 points
 
-The studio supports tower and floor authoring, linked flat status overlays, project-specific roles, visitor tours, salesperson-attributed enquiry links, and requests that an admin can approve to block available stock. The existing request form captures a channel-partner name. Verification of a unique partner code, commission accounting, an expiring hold, and a finalized sale workflow are separate product work. The original documentation mixes an architectural snapshot with newer local publishing behavior. Consult the implementation for current behavior.
+| Capability used | Task and result |
+| --- | --- |
+| Repository inspection and terminal execution | Traced the app's routes, permissions, data model, and packaging. Ran dependency audits, production builds, isolated PostgreSQL checks, and Chromium checks. |
+| Code editing and debugging | Split the heavier scene workspace into an on-demand chunk. Hardened private API responses, request logging, session cookie handling, and byte-range validation. |
+| Browser verification and release tooling | Used Chrome and Edge automation to exercise visitor, sales, and admin flows. Verified the Windows preview through a clean-profile executable launch. |
+| Repeatable fixture generation | Generated fictional drawings and created a demo through the standard project APIs, then re-imported its backup and checked public availability and outlines before delivery. |
 
-## Verified Windows preview
+## Model and reasoning-effort discipline · 20 points
 
-The Windows x64 package includes Node.js and PostgreSQL. It was built from the renamed FlatMap source and tested with a fresh temporary profile and database. SHA-256 for FlatMap.exe is `9466f614acc27121d5f5a72c4b3a14c37be08b3b1affb0f1b50764da84696e62`.
+The accessible Codex `turn_context` records for the repository import, packaging, audit, security and optimization follow-ups use **`gpt-6.2-sol` with `low` reasoning effort**. The recorded tasks involved focused edits and inspecting executable checks whose results could be verified with a build, test, or checksum. That explains why the chosen effort fit the work. It is a retrospective rationale. We have no contemporaneous model comparison or reasoned escalation record. The original build's model and effort remain unverified, and no historical values were inferred from source files.
 
-## FlatMap 0.1.2 verification
+## Working result and engineering craft · 15 points
 
-The 9 December 2026 production build reduced the initial JavaScript chunk from 179.93 KiB to 147.86 KiB gzip by deferring the scene workspace. The PostgreSQL, Chrome, and Edge release audits passed. Browser checks covered phone, tablet, and desktop layouts at seven viewport sizes, alongside public navigation, admin approvals, and sales requests. Dependency auditing reported no known advisories for the locked dependency graph at the time of the check.
+The initial JavaScript chunk decreased from 179.93 to 147.86 kB gzip, about 18%, after deferring the workspace until a scene opens. Production build, PostgreSQL integration checks, Chrome and Edge flow checks, and Windows first-launch smoke testing passed. Phone and tablet layouts were checked using emulation. The app runs locally on Windows. See the [judge guide](JUDGE-GUIDE.md) for the installed demo and the acceptance sequence.
 
-This release adds no-store API defaults with overrides for validated media caching, strips query strings from request logs, bounds rate-limit state, and rejects invalid video byte ranges. The Windows x64 executable passed a fresh-profile smoke test. SHA-256 for FlatMap-0.1.2.exe is 2e7517ee79fdfe7bb91cc875fc77fa98c7f71d9528bdb29dbb0d87d88ed4536e.
+## Problem worth solving and originality · 10 points
+
+The app connects three activities in one workflow. An editor draws selectable areas on site and floor plans. Buyers see unit availability directly on those plans. Sales staff and admins use that same inventory when requesting, reviewing, and blocking a flat. The demo shows how a decision on one record updates the visual inventory and how the competing approval check prevents conflicting results. The demo is fictional and establishes functional behavior. Commercial adoption and field outcomes remain unverified.
+
+FlatMap stores salesperson attribution and the typed partner name today. Automated hold expiry, verified partner codes, commission accounting, and finalized sale workflows remain outside this preview.

@@ -347,6 +347,10 @@ try {
   await request('/api/media/' + videoId, { headers: { Range: 'bytes=0-3' }, expected: 404 });
   assert.equal((await fetch(vr.url)).status, 404);
   console.log('PASS backup restore, unpublished by default, filename and VR preservation, media access after unpublish');
+  if (process.env.STUDIO_DEMO_OUTPUT) {
+    const { exportJudgeDemo } = await import('./demo-project.mjs');
+    await exportJudgeDemo({ json, request, admin, output: resolve(process.env.STUDIO_DEMO_OUTPUT) });
+  }
 } catch (error) {
   console.error(log.split(/\r?\n/).slice(-6).join("\n"));
   throw error;
