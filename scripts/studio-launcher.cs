@@ -9,10 +9,11 @@ using System.Threading;
 
 [assembly: AssemblyTitle("FlatMap")]
 [assembly: AssemblyProduct("FlatMap")]
-[assembly: AssemblyCompany("DM Hashtag Interactive")]
+[assembly: AssemblyCompany("Prashant Nighojakar")]
+[assembly: AssemblyCopyright("Copyright © Prashant Nighojakar")]
 [assembly: AssemblyDescription("Interactive property tours, inventory and sales studio")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 
 internal static class StudioLauncher
 {
@@ -122,7 +123,7 @@ internal static class StudioLauncher
                 {
                     if (client.DownloadString(address + "/api/health").Contains("\"ready\":true") &&
                         client.DownloadString(address).Contains("<title>" + Product + "</title>") &&
-                        client.DownloadData(address + "/brand/hashtag-studio.png").Length > 0 &&
+                        client.DownloadData(address + "/brand/flatmap.png").Length > 0 &&
                         (!fresh || client.DownloadString(address + "/api/auth/session").Contains("\"setup\":true"))) return;
                 }
             }

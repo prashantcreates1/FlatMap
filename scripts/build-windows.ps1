@@ -46,7 +46,7 @@ try {
     [IO.Compression.ZipFile]::CreateFromDirectory($payload, $zip)
     $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
     $stagedExe = Join-Path $stage 'FlatMap.exe'
-    $icon = Join-Path $root 'public/brand/hashtag-studio.ico'
+    $icon = Join-Path $root 'public/brand/flatmap.ico'
     & $compiler /nologo /platform:x64 /optimize+ /target:exe "/out:$stagedExe" "/win32icon:$icon" "/resource:$zip,studio-payload.zip" /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $PSScriptRoot 'studio-launcher.cs')
     Check-Exit 'Windows launcher compilation'
     $exe = Join-Path $releaseDir 'FlatMap.exe'

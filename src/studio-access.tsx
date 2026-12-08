@@ -11,8 +11,8 @@ export type StudioUser = {
 
 export function StudioBrand() {
   return <div className="brand studio-brand">
-    <img src="/brand/hashtag-studio.png" alt="" width="40" height="40" />
-    <strong>FlatMap</strong>
+    <img src="/brand/flatmap.png" alt="" width="40" height="40" />
+    <span className="studio-brand-text"><strong>FlatMap</strong><small>By Prashant Nighojakar</small></span>
   </div>;
 }
 
