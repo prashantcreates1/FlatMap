@@ -42,6 +42,8 @@ The accessible Codex `turn_context` records for the repository import, packaging
 
 The initial JavaScript chunk decreased from 179.93 to 147.86 kB gzip, about 18%, after deferring the workspace until a scene opens. Production build, PostgreSQL integration checks, Chrome and Edge flow checks, and Windows first-launch smoke testing passed. Phone and tablet layouts were checked using emulation. The app runs locally on Windows. See the [judge guide](JUDGE-GUIDE.md) for the installed demo and the acceptance sequence.
 
+The compact judge executable is 94,917,632 bytes, 16.8% smaller than the full preview. It uses the same app, Node.js, image renderer, and PostgreSQL runtime. The payload omits PostgreSQL static libraries and translated database message catalogs. The compact executable independently passed the fresh-profile smoke test. Its SHA-256 is `925257fee8bf98bb403a5cf315f72eb0b7743288b1b97d310c0cb466225d9e48`.
+
 ## Problem worth solving and originality · 10 points
 
 The app connects three activities in one workflow. An editor draws selectable areas on site and floor plans. Buyers see unit availability directly on those plans. Sales staff and admins use that same inventory when requesting, reviewing, and blocking a flat. The demo shows how a decision on one record updates the visual inventory and how the competing approval check prevents conflicting results. The demo is fictional and establishes functional behavior. Commercial adoption and field outcomes remain unverified.

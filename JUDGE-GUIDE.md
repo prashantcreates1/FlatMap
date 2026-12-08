@@ -4,7 +4,7 @@ FlatMap lets property sales teams manage flat availability on the same interacti
 
 ## Start the preview
 
-1. Download **FlatMap-0.1.2.exe** and **Juniper-Court-Demo.tour-project.zip** from the [GitHub preview release](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview).
+1. Download **FlatMap-0.1.2-Compact.exe** and **Juniper-Court-Demo.tour-project.zip** from the [GitHub preview release](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview).
 2. Run the executable on 64-bit Windows with .NET Framework 4.8 and the x64 Visual C++ runtime. Keep the launcher window open. Create the first administrator if prompted.
 3. On the project list, select **Open project backup** and choose the ZIP. Open **Juniper Court Demo**, then select **Preview project**. The backup contains fictional diagrams and unit states. It has no user accounts or enquiries.
 4. Open **Juniper Tower**, **Level 12**, then **1201**. Compare it with **1202**, which is on hold, and **1203**, which is sold. The colored outlines come from each apartment's inventory record.
