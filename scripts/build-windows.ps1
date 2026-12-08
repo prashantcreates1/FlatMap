@@ -45,11 +45,11 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::CreateFromDirectory($payload, $zip)
     $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-    $stagedExe = Join-Path $stage 'Hashtag-Property-Studio.exe'
+    $stagedExe = Join-Path $stage 'FlatMap.exe'
     $icon = Join-Path $root 'public/brand/hashtag-studio.ico'
     & $compiler /nologo /platform:x64 /optimize+ /target:exe "/out:$stagedExe" "/win32icon:$icon" "/resource:$zip,studio-payload.zip" /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $PSScriptRoot 'studio-launcher.cs')
     Check-Exit 'Windows launcher compilation'
-    $exe = Join-Path $releaseDir 'Hashtag-Property-Studio.exe'
+    $exe = Join-Path $releaseDir 'FlatMap.exe'
     Copy-Item -LiteralPath $stagedExe -Destination $exe -Force
     Get-Item -LiteralPath $exe
 } finally {

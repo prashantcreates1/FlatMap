@@ -4,7 +4,7 @@ A local Windows studio for turning real estate renders and floor plans into inte
 
 ## Windows executable
 
-Run `./scripts/build-windows.ps1` on the Windows build machine to create `release/Hashtag-Property-Studio.exe`. The executable bundles the production site, Node.js and PostgreSQL. Use 64-bit Windows with .NET Framework 4.8, the x64 Visual C++ runtime, and a browser. Double-click the executable to open the studio in your default browser and leave its console open while you work.
+Run `./scripts/build-windows.ps1` on the Windows build machine to create `release/FlatMap.exe`. The executable bundles the production site, Node.js and PostgreSQL. Use 64-bit Windows with .NET Framework 4.8, the x64 Visual C++ runtime, and a browser. Double-click the executable to open the studio in your default browser and leave its console open while you work.
 
 Use `--smoke-test` to verify startup with the standard data location. Use `--fresh-smoke-test` to verify initialization with a temporary profile and database on separate local ports.
 

@@ -7,8 +7,8 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Threading;
 
-[assembly: AssemblyTitle("Hashtag Property Studio")]
-[assembly: AssemblyProduct("Hashtag Property Studio")]
+[assembly: AssemblyTitle("FlatMap")]
+[assembly: AssemblyProduct("FlatMap")]
 [assembly: AssemblyCompany("DM Hashtag Interactive")]
 [assembly: AssemblyDescription("Interactive property tours, inventory and sales studio")]
 [assembly: AssemblyVersion("1.0.0.0")]
@@ -16,7 +16,7 @@ using System.Threading;
 
 internal static class StudioLauncher
 {
-    private const string Product = "Hashtag Property Studio";
+    private const string Product = "FlatMap";
 
     private static int Main(string[] args)
     {
