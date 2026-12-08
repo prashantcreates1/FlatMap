@@ -783,15 +783,15 @@ app.post('/api/viewer/projects/:project/apartments/:section/requests', async (re
   if (input.requestBlock && (req.studioUser?.role !== 'sales' || !sales)) {
     return reply.code(403).send({ message: 'Only assigned sales staff can submit block requests.' });
   }
-  const { rows: [result] } = await pool.query<{ available: boolean; inserted: boolean }>(
+  const { rows: [result] } = await pool.query<{ available: boolean; requestId: string | null }>(
     "WITH available AS (SELECT id FROM sections WHERE project_id = $1 AND id = $2 AND kind = 'Unit' " +
     "AND inventory_status = 'Available' FOR UPDATE), inserted AS (" +
     "INSERT INTO apartment_requests (id, project_id, apartment_id, first_name, last_name, email, phone, channel_partner, message, sales_code, sales_name, review_status) " +
     "SELECT $3, $1, id, $4, $5, $6, $7, $8, $9, $10, $11, $12 FROM available ON CONFLICT DO NOTHING RETURNING id) " +
-    "SELECT EXISTS (SELECT 1 FROM available) AS available, EXISTS (SELECT 1 FROM inserted) AS inserted",
+    "SELECT EXISTS (SELECT 1 FROM available) AS available, (SELECT id FROM inserted) AS \"requestId\"",
     [project, section, randomUUID(), input.firstName, input.lastName, input.email.toLowerCase(), input.phone, input.channelPartner, input.message, sales?.code ?? null, sales?.name ?? null, input.requestBlock ? 'pending' : 'enquiry']);
   if (!result.available) return reply.code(409).send({ message: 'This apartment is no longer available for a request.' });
-  return reply.code(result.inserted ? 201 : 200).send({ received: true });
+  return reply.code(result.requestId ? 201 : 200).send({ received: true, requestId: result.requestId });
 });
 
 app.get('/api/projects/:project/apartment-requests', async (req, reply) => {
@@ -811,7 +811,7 @@ app.get('/api/projects/:project/apartment-requests', async (req, reply) => {
     "AND ($3::text IS NULL OR ($3='sales' AND request.sales_code IS NOT NULL) " +
     "OR ($3='partner' AND trim(COALESCE(request.channel_partner,'')) <> '') " +
     "OR ($3='direct' AND request.sales_code IS NULL AND trim(COALESCE(request.channel_partner,'')) = '')) " +
-    "AND ($4='' OR strpos(lower(concat_ws(' ', request.sales_name, request.sales_code, request.channel_partner)),lower($4)) > 0) " +
+    "AND ($4='' OR strpos(lower(concat_ws(' ', request.id, request.sales_name, request.sales_code, request.channel_partner)),lower($4)) > 0) " +
     'AND ($5::text IS NULL OR request.review_status=$5) ORDER BY request.created_at DESC, request.id DESC LIMIT 200',
     [project, req.studioUser?.role === 'sales' ? req.studioUser.referralCode : null, source ?? null, q, reviewStatus ?? null]);
   return reply.header('Cache-Control', 'no-store').send(rows);

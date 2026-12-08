@@ -211,7 +211,7 @@ function StudioHome({ user, onSignOut }: { user: StudioUser; onSignOut(): Promis
           <div className="welcome-intro">
             <h1>{user.role === 'sales' ? 'Your sales workspace' : 'Build your property tour'}</h1>
             <p>{user.role === 'sales' ? 'Assigned projects will appear in the project list.' :
-              'Upload property plans, link them to live inventory, and preview what buyers will see.'}</p>
+              'Showcase the location, amenities, and tower views, then guide buyers to available flats and your sales team.'}</p>
             <div className="button-row welcome-actions">
               {user.role === 'admin' && <button type="button" className="primary" disabled={openingDemo || openingBackup}
                 onClick={() => void openDemo()}>{openingDemo ? 'Opening sample…' : 'Open sample project'}</button>}
@@ -574,7 +574,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
   salesReferral?: string;
 }) {
   const [project, setProject] = useState<ProjectDetail>();
-  const [projectSettings, setProjectSettings] = useState(false);
+  const [projectSettings, setProjectSettings] = useState<'project' | 'tour' | false>(false);
   const [placeMapHighlight, setPlaceMapHighlight] = useState<string>();
   const [pendingLogoName, setPendingLogoName] = useState('');
   const [uploadedLogo, setUploadedLogo] = useState<{ id: string; name: string }>();
@@ -735,7 +735,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
     try {
       syncInventory(await api<Section[]>(path + '/inventory', json('PUT', { apartments: ids, status })));
       return true;
-    } catch (error) { reportError(errorMessage(error)); return false; }
+    } catch (error) { setError(errorMessage(error)); return false; }
     finally { setPending(null); }
   }
 
@@ -750,7 +750,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
         return saved ? { ...item, apartmentType: saved.apartmentType, apartmentSizeSqFt: saved.apartmentSizeSqFt, apartmentPrice: saved.apartmentPrice } : item;
       }) });
       return true;
-    } catch (error) { reportError(errorMessage(error)); return false; }
+    } catch (error) { setError(errorMessage(error)); return false; }
     finally { setPending(null); }
   }
 
@@ -763,7 +763,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
         item.id === saved.id ? { ...item, towerDetails: saved.towerDetails } : item) });
       setUploadMessage('Tower details saved.');
       return true;
-    } catch (error) { reportError(errorMessage(error)); return false; }
+    } catch (error) { setError(errorMessage(error)); return false; }
     finally { setBusy(false); }
   }
 
@@ -1076,7 +1076,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
       setTowerNotice(message);
       setUploadMessage(message);
       return true;
-    } catch (error) { reportError(errorMessage(error)); return false; }
+    } catch (error) { setError(errorMessage(error)); return false; }
     finally { setBusy(false); }
   }
 
@@ -1161,18 +1161,19 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
         </div>
         {!settingUp && <nav className="studio-project-nav" aria-label="Project workspace">
           {([
-            ['editor', 'Editor'],
+            ['editor', 'Scene editor'],
+            ['tour', 'Tour setup'],
             ...(structured ? [['inventory', 'Apartment inventory']] : []),
             ['block', 'Block Now forms'],
             ['settings', 'Project settings'],
           ]).map(([view, label]) => {
-            const active = view === (projectSettings ? 'settings' : inventory ? 'inventory' : blockForms ? 'block' : 'editor');
+            const active = view === (projectSettings === 'tour' ? 'tour' : projectSettings ? 'settings' : inventory ? 'inventory' : blockForms ? 'block' : 'editor');
             return <button key={view} aria-current={active ? 'page' : undefined} disabled={busy || pending !== null}
               onClick={() => {
                 if (active || !canLeave()) return;
                 setInventory(view === 'inventory');
                 setBlockForms(view === 'block');
-                setProjectSettings(view === 'settings');
+                setProjectSettings(view === 'tour' ? 'tour' : view === 'settings' ? 'project' : false);
                 setAddingTower(false);
                 setError('');
               }}>{label}</button>;
@@ -1184,7 +1185,8 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
       {!preview && projectSettings ? addingTower ?
         <StructureForm singleTower existing={project.sections.filter(item => item.kind === 'Custom' && !item.angleOf)}
           busy={busy} onSave={addTower} onCancel={() => setAddingTower(false)} /> :
-        <section className="panel structure-form" aria-labelledby="project-towers">
+        <section className="panel structure-form" aria-labelledby={projectSettings === 'tour' ? 'tour-setup' : 'project-towers'}>
+          {projectSettings === 'project' && <>
           <div className="project-title"><h2 id="project-towers">Towers</h2>
             <button className="primary" disabled={busy} onClick={() => { setTowerNotice(''); setAddingTower(true); }}>Add tower</button></div>
           {(role === 'admin' || role === 'editor') && <div className="button-row">
@@ -1250,6 +1252,12 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
             <button disabled={busy}>Save tour link</button>
           </form>
           <TourPackagePicker path={path} busy={busy} assignedUrl={project.tourUrl} onChoose={url => setProjectTourChoice(previous => ({ url, revision: (previous?.revision ?? 0) + 1 }))} />
+          </>}
+          {projectSettings === 'tour' && <>
+          <div className="tour-setup-heading">
+            <h2 id="tour-setup">Plan the visitor journey</h2>
+            <p>Start with the location or an opening video, show what makes the property stand out, then lead buyers to the towers and flats.</p>
+          </div>
           <VisitorIntroSettings intro={project.visitorIntro} sections={sections} busy={busy}
             rename={async (scene, name) => {
               setBusy(true);
@@ -1258,7 +1266,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
                 const updated = await api<Section>(path + '/sections/' + scene + '/name', json('PUT', { name }));
                 setProject(current => current && { ...current, sections: current.sections.map(item => item.id === scene ? updated : item) });
                 return true;
-              } catch (error) { reportError(errorMessage(error)); return false; }
+              } catch (error) { setError(errorMessage(error)); return false; }
               finally { setBusy(false); }
             }}
             setVideoEnd={changeVideoEnd}
@@ -1286,7 +1294,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
                 sections: [...current.sections.filter(scene => !changed.has(scene.id)), ...result.scenes] });
               setTowerNotice('Starting view saved. Upload images or videos to make starting views available to visitors.');
               return true;
-            } catch (error) { reportError(errorMessage(error)); return false; }
+            } catch (error) { setError(errorMessage(error)); return false; }
             finally { setBusy(false); }
           }} />
           <MapLibrarySettings library={project.mapLibrary}
@@ -1315,8 +1323,9 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
             } catch (error) { setError(errorMessage(error)); }
             finally { setBusy(false); }
           }} />
+          </>}
           {towerNotice && <p role="status">{towerNotice}</p>}
-          {towers.length ? <ul className="project-tower-list">{towers.map(tower => {
+          {projectSettings === 'project' && (towers.length ? <ul className="project-tower-list">{towers.map(tower => {
             const floors = sections.filter(scene => scene.kind === 'Floor' && scene.parentId === tower.id);
             const floorIds = new Set(floors.map(floor => floor.id));
             const apartments = sections.filter(scene => scene.kind === 'Unit' && scene.parentId && floorIds.has(scene.parentId)).length;
@@ -1325,7 +1334,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
               <button className="danger" disabled={busy} onClick={() => void removeTower(tower)}
                 aria-label={'Remove ' + tower.name}>Remove</button>
             </li>;
-          })}</ul> : <p>There are no towers in this project.</p>}
+          })}</ul> : <p>There are no towers in this project.</p>)}
         </section> : !preview && settingUp ? <StructureForm existing={project.sections.filter(item => item.kind === 'Custom' && !item.angleOf)}
         busy={busy} onSave={setup} onCancel={() => setSettingUp(false)} /> : !preview && blockForms ?
         <BlockFormDashboard key={project.id} path={path} project={project} initial={section} canSeeRequests={role === 'admin'}
@@ -1578,7 +1587,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
                 result.outlineCount + (result.outlineCount === 1 ? ' apartment outline.' : ' apartment outlines.') +
                 (result.skippedFloors ? ' Skipped ' + result.skippedFloors + ' with different existing plans.' : ''));
               return true;
-            } catch (error) { reportError(errorMessage(error)); return false; }
+            } catch (error) { setError(errorMessage(error)); return false; }
             finally { setBusy(false); }
           }} />}
         {base?.kind === 'Tower' && <TowerTools key={'tower-settings-' + base.id} tower={base} busy={busy}

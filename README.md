@@ -6,7 +6,7 @@ Created by Prashant Nighojakar.
 
 New to FlatMap? Select **Getting started** after signing in. Administrators can choose **Open sample project** to import the bundled Juniper Court example with fictional floor plans and inventory.
 
-A local Windows studio for turning real estate renders and floor plans into interactive project previews. The editor uses React, TypeScript and Vite. Fastify serves the API, PostgreSQL stores projects and hotspots, and uploaded media is stored on disk.
+FlatMap is a property marketing and sales studio. Build the visitor journey from an opening image or video through animated connectivity maps, categorized landmarks, photo galleries, and rotating tower renders. Connect that presentation to flat enquiries, salesperson attribution, and admin block approvals. The editor uses React, TypeScript and Vite. Fastify serves the API, PostgreSQL stores projects and hotspots, and uploaded media is stored on disk.
 
 ## Windows executable
 
@@ -30,7 +30,7 @@ npm.cmd run dev
 
 Open [the local studio](http://127.0.0.1:5173). Use the numeric loopback address. Vite listens on port 5173 and proxies API requests to Fastify on port 4310. Run `npm.cmd run db:setup` again if the local database has stopped. If PostgreSQL is installed in a different location, set `$env:POSTGRES_BIN` to the full path to its `bin` folder first.
 
-A fresh install starts with an empty workspace. The executable contains the application and bundled runtimes. The database and media are stored locally outside the executable.
+A fresh install starts with an empty workspace. The optional Juniper Court sample demonstrates a fictional location map, gallery, rotating tower views, and flat availability. The executable contains the application and bundled runtimes. The database and media are stored locally outside the executable.
 
 On first sign-in, create the administrator. Existing projects appear in that account automatically. Use **Team access** to create Editor and Sales accounts and assign projects. **Project settings → Publish tour** enables the public tour link. Sales accounts get a separate project link that attributes enquiries to their sales ID. Publication currently shows the live project, so edits to a published project are visible immediately.
 

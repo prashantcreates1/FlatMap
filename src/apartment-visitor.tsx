@@ -72,7 +72,7 @@ export function ApartmentVisitor({ apartment, sections, palette, projectPath, se
   const size = apartment.apartmentSizeSqFt != null ? apartment.apartmentSizeSqFt.toLocaleString('en-IN') + ' sq ft' : 'Not set';
   const dialog = useRef<HTMLDialogElement>(null);
   const [pending, setPending] = useState(false);
-  const [received, setReceived] = useState(false);
+  const [receipt, setReceipt] = useState<{ requestId: string | null }>();
   const [error, setError] = useState('');
   const apartmentTour = tourUrl;
   const price = apartmentPriceLabel(apartment.apartmentPrice);
@@ -90,7 +90,7 @@ export function ApartmentVisitor({ apartment, sections, palette, projectPath, se
       </dl>
       <div className="apartment-card-actions">
         <button type="button" disabled={!canBlock} aria-describedby={!canBlock ? 'block-availability-note' : undefined}
-          onClick={() => dialog.current?.showModal()}>Block now</button>
+          onClick={() => dialog.current?.showModal()}>{salesDesk ? 'Block now' : 'Enquire about this flat'}</button>
         {apartmentTour
           ? <a className="visitor-accent" href={apartmentTour} target="_blank" rel="noopener noreferrer">VR tour ↗</a>
           : <button type="button" disabled title="No VR tour link has been added">VR tour</button>}
@@ -103,7 +103,10 @@ export function ApartmentVisitor({ apartment, sections, palette, projectPath, se
         <p>{[tower?.name, currentFloor && sceneName(currentFloor)].filter(Boolean).join(' · ')}</p>
       </div>
         <button aria-label="Close request form" onClick={() => dialog.current?.close()}>✕</button></div>
-      {received ? <p role="status">{salesDesk ? 'Block request sent to the admin for approval.' : 'Enquiry received. The sales team can review it.'}</p> :
+      {receipt ? <div className="request-receipt" role="status">
+        <p>{salesDesk ? 'Block request sent to the admin for approval.' : 'Enquiry received. The sales team can review it.'}</p>
+        {receipt.requestId && <p>Request ID <code>{receipt.requestId}</code></p>}
+      </div> :
         <div className="block-form-layout">
           {apartment.unitPlanId && <img className="block-unit-plan" src={'/api/media/' + apartment.unitPlanId} alt={'2D plan for unit ' + apartment.name} />}
           <form onSubmit={async event => {
@@ -113,8 +116,9 @@ export function ApartmentVisitor({ apartment, sections, palette, projectPath, se
           const form = new FormData(event.currentTarget);
           if (salesReferral && /^[a-f0-9-]{36}$/i.test(salesReferral)) form.set('salesReferral', salesReferral);
           try {
-            await api('/viewer' + projectPath + '/apartments/' + apartment.id + '/requests', json('POST', { ...Object.fromEntries(form), ...(salesDesk ? { requestBlock: true } : {}) }));
-            setReceived(true);
+            const receipt = await api<{ requestId: string | null }>('/viewer' + projectPath + '/apartments/' + apartment.id + '/requests',
+              json('POST', { ...Object.fromEntries(form), ...(salesDesk ? { requestBlock: true } : {}) }));
+            setReceipt(receipt);
             onRequestSaved?.();
           } catch (error) { setError(errorMessage(error)); }
           finally { setPending(false); }
@@ -440,7 +444,7 @@ export function ApartmentRequests({ path, initiallyOpen = false, revision = 0, s
         <option value="">All requests</option>
         {Object.entries(requestState).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select></label>
-      <label>Search attribution<input type="search" placeholder="Sales name, ID, or channel partner"
+      <label>Search requests<input type="search" placeholder="Request ID, sales name, or partner"
         value={query} maxLength={100} onChange={event => setQuery(event.target.value)} /></label>
     </div>}
     {error ? <p role="alert">{error}</p> : loading || !requests ? <p role="status">Loading requests…</p> :
@@ -452,6 +456,7 @@ export function ApartmentRequests({ path, initiallyOpen = false, revision = 0, s
         <p>{request.firstName} {request.lastName} · {request.email} · {request.phone}</p>
         {request.message && <p>{request.message}</p>}
         <dl className="enquiry-attribution">
+          <div><dt>Request ID</dt><dd><code>{request.id}</code></dd></div>
           <div><dt>Salesperson</dt><dd>{request.salesCode ? <>{request.salesName || 'Sales referral'} <small>{request.salesCode}</small></> : 'Unassigned'}</dd></div>
           <div><dt>Channel partner</dt><dd>{request.channelPartner || 'Unspecified'}</dd></div>
         </dl>

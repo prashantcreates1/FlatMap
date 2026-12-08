@@ -271,7 +271,7 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await ready(apartment.name);
     assert.equal(await run('cancelAnimationFrame(stageMonitor); sawEmptyStage'), false);
     await widths('Public apartment');
-    await click(button('Block now'));
+    await click(button('Enquire about this flat'));
     await until('!!' + selector('dialog[open]'));
     await widths('Public enquiry dialog');
 
@@ -297,6 +297,12 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await until(`!document.querySelector('.studio-guide[open]') &&
       document.querySelector('.studio-project-name h1')?.textContent === 'Juniper Court Demo'`);
     await widths('Sample project editor');
+    await click(button('Preview project'));
+    await ready('Location and connectivity');
+    await until('!!' + selector('.visitor-shell svg g[aria-label="Juniper Road"]'));
+    await widths('Marketing sample tour');
+    await savePreview('FlatMap-Marketing-Tour.png');
+    await click(button('Back to editor'));
     await click(button('Team access'));
     await until('!!' + selector('.team-members button'));
     await click(selector('.team-members button'));
@@ -310,6 +316,10 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await click(button('Project settings'));
     await until('!!' + selector('.project input[name=name]'));
     await widths('Project settings');
+    await click(button('Tour setup'));
+    await until('!!' + selector('#tour-setup'));
+    await widths('Tour setup');
+    await savePreview('FlatMap-Tour-Setup.png');
     await click("(Array.from(document.querySelectorAll('summary')).find(item => item.textContent.trim() === 'Visitor gallery and panels'))");
     const galleryCategory = selector('.gallery-category-toggle');
     await until(`${galleryCategory}?.getAttribute('aria-expanded') === 'false'`);
@@ -366,9 +376,9 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await until(`!!${button('Places Nearby')}?.querySelector('svg path[d^="M3 7"]')`);
     await click(button('Uncategorized'));
     await until(`!!document.querySelector('svg g[aria-label="Main Road"] .map-road-line')`);
-    assert.equal(await run('!!' + selector('.structure-form[aria-labelledby="project-towers"]')), false);
+    assert.equal(await run('!!' + selector('.structure-form[aria-labelledby="tour-setup"]')), false);
     await click(button('Back to editor'));
-    await until('!!' + selector('.structure-form[aria-labelledby="project-towers"]'));
+    await until('!!' + selector('.structure-form[aria-labelledby="tour-setup"]'));
     await click(button('Apartment inventory'));
     await until('!!' + selector('.inventory-dashboard'));
     await widths('Admin inventory');

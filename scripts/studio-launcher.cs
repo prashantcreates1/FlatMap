@@ -12,8 +12,8 @@ using System.Threading;
 [assembly: AssemblyCompany("Prashant Nighojakar")]
 [assembly: AssemblyCopyright("Copyright © Prashant Nighojakar")]
 [assembly: AssemblyDescription("Interactive property tours, inventory and sales studio")]
-[assembly: AssemblyVersion("0.2.0.0")]
-[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyFileVersion("0.3.0.0")]
 
 internal static class StudioLauncher
 {

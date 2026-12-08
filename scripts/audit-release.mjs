@@ -231,8 +231,12 @@ try {
   const lead = { firstName: 'Test', lastName: 'Customer', email: 'test@example.invalid', phone: '+919000000000', channelPartner: 'Example Partner' };
   await request('/api' + leadPath, { method: 'POST', data: { ...lead, requestBlock: true }, expected: 403 });
   await json(leadPath, { method: 'POST', data: { ...lead, salesReferral: sales.user.referralCode }, expected: 201 });
-  await json(leadPath, { method: 'POST', data: { ...lead, requestBlock: true }, cookie: sales.cookie, expected: 201 });
-  await json(leadPath, { method: 'POST', data: { ...lead, requestBlock: true }, cookie: sales.cookie });
+  const receipt = await json(leadPath, { method: 'POST', data: { ...lead, requestBlock: true }, cookie: sales.cookie, expected: 201 });
+  assert.match(receipt.requestId, /^[a-f0-9-]{36}$/);
+  const duplicate = await json(leadPath, { method: 'POST', data: { ...lead, requestBlock: true }, cookie: sales.cookie });
+  assert.equal(duplicate.requestId, null);
+  const matched = await json(path + '/apartment-requests?q=' + receipt.requestId, { cookie: admin });
+  assert.deepEqual(matched.map(item => item.id), [receipt.requestId]);
   await json(leadPath, { method: 'POST', data: { ...lead, email: 'other@example.invalid', requestBlock: true }, cookie: otherSales.cookie, expected: 201 });
   const pending = await json(path + '/apartment-requests?reviewStatus=pending&source=partner&q=Example', { cookie: admin });
   assert.equal(pending.length, 2);

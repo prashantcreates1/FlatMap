@@ -15,10 +15,10 @@ export function PlanIllustration() {
 type Role = 'admin' | 'editor' | 'sales';
 
 const studioSteps = [
-  ['Set up a property', 'Use Set up project to add towers, levels, and flats. Upload a site render or floor plan to a scene.'],
-  ['Make the plans interactive', 'Draw outlines over the image and link each one to a tower, floor, or flat. Update availability in Apartment inventory.'],
-  ['Share the visitor tour', 'Use Preview project to check the buyer view. When it is ready, enable Publish tour in Project settings.'],
-  ['Review sales requests', 'Assign a Sales account through Team access. Use Block Now forms to review requests and approve a block.'],
+  ['Build the opening', 'Start in Tour setup. Order the visitor scenes and upload the opening image, video, or location map.'],
+  ['Show what makes it stand out', 'Draw and animate roads in the Scene editor. Use the map library for landmark categories, photo markers, and project highlights. Organize project images in Visitor gallery and panels.'],
+  ['Guide buyers from tower to flat', 'Upload tower renders in order so visitors can rotate through them. Link floors and flats to outlines, update availability, and preview the tour before publishing in Project settings.'],
+  ['Follow the sales handoff', 'Assign sales staff through Team access. Their tour links attach their sales ID to enquiries. Use Block Now forms to find requests by ID and approve blocks.'],
 ];
 
 const salesSteps = [
@@ -46,7 +46,7 @@ export function GettingStarted({ role, onClose, onDemo, demoBusy, error }: {
       <button type="button" onClick={onClose} aria-label="Close guide">Close</button>
     </header>
     <p>{role === 'sales' ? 'Find available flats and follow your sales requests.' :
-      'Turn property plans into a tour and keep the availability on those plans in sync with inventory.'}</p>
+      'Build a property presentation, guide buyers to specific flats, and follow their enquiries through approval.'}</p>
     <ol className="guide-steps">{steps.map(([title, description]) =>
       <li key={title}><div><strong>{title}</strong><p>{description}</p></div></li>)}</ol>
     {error && <p role="alert">{error}</p>}

@@ -52,6 +52,56 @@ export async function exportJudgeDemo({ json, request, admin, output }) {
     ${label(367, 805, 'GARDEN WALK', 28, '#d5e8e8')}`);
   await outline(site, tower, rectangle(295, 300, 410, 350));
 
+  const location = await json(path + '/sections', { method: 'POST', cookie, expected: 201,
+    data: { name: 'Location and connectivity' } });
+  await upload(location, 'Location and connectivity', 'Explore the neighborhood', `
+    <rect x="70" y="210" width="860" height="650" rx="30" fill="#233b3c"/>
+    <path d="M120 650H560L810 365M200 260V715M550 260V820" fill="none" stroke="#71827e" stroke-width="25"/>
+    <rect x="680" y="250" width="230" height="210" rx="28" fill="#39665a"/>
+    <rect x="120" y="500" width="235" height="135" rx="22" fill="#374d68"/>
+    ${label(690, 305, 'JUNIPER COURT', 23)}
+    ${label(135, 554, 'METRO STATION', 22)}
+    ${label(430, 718, 'JUNIPER ROAD', 21)}`);
+  await json(path + '/visitor-intro', { method: 'PUT', cookie, data: {
+    city: { sceneId: null, name: null }, area: { sceneId: null, name: null },
+    start: 'site', sequence: [location.id, 'site'],
+  } });
+  const mediaData = async (title, subtitle, contents) =>
+    'data:image/png;base64,' + (await diagram(title, subtitle, contents)).toString('base64');
+  const stationPhoto = await mediaData('Juniper Metro', 'Fictional neighborhood landmark',
+    `<rect x="210" y="325" width="580" height="350" rx="25" fill="#375871"/>
+     <path d="M295 670V565H705V670M295 410H705" stroke="#a7bcd1" stroke-width="12" fill="none"/>
+     ${label(405, 503, 'METRO', 53)}`);
+  const gardenPhoto = await mediaData('Garden Walk', 'Fictional project amenity',
+    `<rect x="160" y="240" width="680" height="560" rx="65" fill="#42695c"/>
+     <path d="M230 705C400 430 650 680 760 345" fill="none" stroke="#c4c7a2" stroke-width="34"/>
+     <circle cx="355" cy="370" r="74" fill="#749a79"/><circle cx="640" cy="700" r="62" fill="#749a79"/>`);
+  const approach = { id: crypto.randomUUID(), label: 'Juniper Road', color: '#e9b66a',
+    details: { category: 'Road', description: 'Main approach to the property.', animated: true, reverse: false } };
+  const station = { id: crypto.randomUUID(), label: 'Juniper Metro', color: '#88c6d9',
+    details: { category: 'Transit', description: 'Example transit connection.', photos: [stationPhoto], animated: false, reverse: false } };
+  for (const entry of [approach, station]) await json(path + '/map-library', { method: 'PUT', cookie, data: entry });
+  const mapHotspot = data => json(scene(location) + '/hotspots/' + crypto.randomUUID(), { method: 'PUT', cookie, data });
+  await mapHotspot({ kind: 'Other', label: approach.label, color: approach.color, targetId: null,
+    points: [[120, 650], [560, 650], [810, 365]], mapDetails: { ...approach.details, libraryId: approach.id } });
+  await mapHotspot({ kind: 'Other', label: station.label, targetId: null,
+    points: rectangle(140, 512, 190, 115), mapDetails: { ...station.details, libraryId: station.id,
+      markerDisplay: 'gallery', connection: { start: [250, 600], end: [790, 365], mode: 'forward', animated: true } } });
+  await mapHotspot({ kind: 'Other', label: project.name, targetId: site.id, points: [],
+    mapDetails: { category: 'Landmark', description: '', animated: false, reverse: false,
+      projectAnchor: [790, 365], projectCardPlacement: 'bottom', hideInLegend: true } });
+  const gallery = crypto.randomUUID();
+  await json(path + '/visitor-gallery', { method: 'PUT', cookie, data: {
+    hiddenConnectivity: [], hiddenGallery: [], showImageNames: true,
+    entries: [{ id: gallery, parentId: null, title: 'Property and neighborhood', kind: 'category' },
+      { id: crypto.randomUUID(), parentId: gallery, title: 'Garden Walk', kind: 'image', upload: gardenPhoto },
+      { id: crypto.randomUUID(), parentId: gallery, title: 'Juniper Metro', kind: 'image', upload: stationPhoto }],
+  } });
+  await json(scene(tower) + '/tower-details', { method: 'PUT', cookie, data: {
+    configurations: '2 and 3 bedroom apartments', area: 'See individual floor plans',
+    description: 'Garden courtyard and a connected neighborhood. This tower is fictional.',
+  } });
+
   await upload(tower, 'Juniper Tower', 'Select a level', `
     <rect x="215" y="228" width="570" height="632" rx="25" fill="#2e4c65" stroke="#88a4b6" stroke-width="3"/>
     ${floors.map((floor, index) => {
@@ -81,6 +131,15 @@ export async function exportJudgeDemo({ json, request, admin, output }) {
     }
   }
 
+  const angle = await json(path + '/sections', { method: 'POST', cookie, expected: 201,
+    data: { name: 'Garden angle', angleOf: tower.id } });
+  await upload(angle, 'Juniper Tower', 'Garden angle', `
+    <path d="M260 245L650 190L835 315V795L650 852L260 768Z" fill="#284d56" stroke="#81a5aa" stroke-width="4"/>
+    <path d="M650 190V852M260 405L650 350L835 475M260 585L650 530L835 655" fill="none" stroke="#7199a5" stroke-width="6"/>
+    ${label(355, 474, 'Level 13')}${label(355, 655, 'Level 12')}`);
+  await outline(angle, floors[0], [[268, 590], [644, 535], [644, 710], [268, 761]]);
+  await outline(angle, floors[1], [[268, 409], [644, 354], [644, 530], [268, 584]]);
+
   const [first, held, sold] = unitsOn(floors[0]);
   for (const [unit, status] of [[first, 'Available'], [held, 'Hold'], [sold, 'Sold']]) {
     await json(path + '/inventory', { method: 'PUT', cookie, data: { apartments: [unit.id], status } });
@@ -101,6 +160,13 @@ export async function exportJudgeDemo({ json, request, admin, output }) {
     assert.equal(unit.inventoryStatus, status);
     await request('/api/media/' + unit.imageId);
   }
+  const restoredLocation = manifest.sections.find(section => section.name === location.name);
+  assert.equal(manifest.visitorIntro.sequence[0], restoredLocation.id);
+  const map = await json('/viewer' + restoredPath + '/scenes/' + restoredLocation.id);
+  assert.ok(map.hotspots.some(hotspot => hotspot.mapDetails?.category === 'Road' && hotspot.mapDetails.animated));
+  assert.ok(map.hotspots.some(hotspot => hotspot.mapDetails?.category === 'Transit' && hotspot.mapDetails.markerDisplay === 'gallery'));
+  assert.equal(manifest.visitorGallery.entries.filter(item => item.kind === 'image').length, 2);
+  assert.ok(manifest.sections.some(section => section.angleOf && section.name === 'Garden angle'));
   const restoredFloor = manifest.sections.find(section => section.name === 'Level 12');
   const outlineData = await json('/viewer' + restoredPath + '/scenes/' + restoredFloor.id);
   assert.equal(outlineData.hotspots.length, 3);

@@ -25,8 +25,8 @@ export function SignIn({ setup, onSignIn }: { setup: boolean; onSignIn(user: Stu
       <section className="auth-intro" aria-labelledby="auth-intro-heading">
         <StudioBrand />
         <div className="auth-intro-copy">
-          <h1 id="auth-intro-heading">Your floor plans.<br />Your live inventory.</h1>
-          <p>Turn property plans into interactive tours. Show buyers which flats are available and manage sales requests in the same studio.</p>
+          <h1 id="auth-intro-heading">Show the property.<br />Guide the sale.</h1>
+          <p>Create a property tour with location maps, galleries, and rotating tower views. Take buyers from the first impression to a flat enquiry and follow each sales request in the studio.</p>
         </div>
         <PlanIllustration />
       </section>
