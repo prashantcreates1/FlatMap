@@ -1,8 +1,8 @@
-# FlatLedger Codex Evidence Pack
+# FlatMap Codex Evidence Pack
 
 ## Submission status
 
-This pack documents the existing local Hashtag Property Studio baseline reviewed on 8 December 2026 for the proposed FlatLedger entry. The original source folder contained no Git repository. The baseline commit dates the import and does not date the original development. Workshop attendance, the personal submission window, and the organizer's treatment of prior work remain unverified. Refer to the workshop materials for the exact names, order, and required artifacts for the eight stages. The working stage map below uses provisional names for the six middle stages.
+This pack documents the existing local Hashtag Property Studio baseline reviewed on 8 December 2026 for the proposed FlatMap entry. The original source folder contained no Git repository. The baseline commit dates the import and does not date the original development. Workshop attendance, the personal submission window, and the organizer's treatment of prior work remain unverified. Refer to the workshop materials for the exact names, order, and required artifacts for the eight stages. The working stage map below uses provisional names for the six middle stages.
 
 ## Lifecycle evidence
 

@@ -12,7 +12,7 @@ export type StudioUser = {
 export function StudioBrand() {
   return <div className="brand studio-brand">
     <img src="/brand/hashtag-studio.png" alt="" width="40" height="40" />
-    <strong>Hashtag Property Studio</strong>
+    <strong>FlatMap</strong>
   </div>;
 }
 

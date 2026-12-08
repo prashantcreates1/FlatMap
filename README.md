@@ -1,4 +1,4 @@
-# Hashtag Property Studio
+# FlatMap
 
 A local Windows studio for turning real estate renders and floor plans into interactive project previews. The editor uses React, TypeScript and Vite. Fastify serves the API, PostgreSQL stores projects and hotspots, and uploaded media is stored on disk.
 

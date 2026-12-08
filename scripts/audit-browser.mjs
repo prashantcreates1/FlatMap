@@ -87,7 +87,7 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     async function signIn({ username, password }) {
       await until('!!' + selector('input[name=username]'));
       await until(selector('.studio-brand img') + '?.naturalWidth>0');
-      assert.equal(await run('document.title'), 'Hashtag Property Studio');
+      assert.equal(await run('document.title'), 'FlatMap');
       await run(selector('input[name=username]') + '.value=' + JSON.stringify(username) + '; ' +
         selector('input[name=password]') + '.value=' + JSON.stringify(password));
       await click(button('Sign in'));
