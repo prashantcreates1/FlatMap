@@ -126,5 +126,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS apartment_enquiry_email_idx
   ON apartment_requests (project_id, apartment_id, email) WHERE review_status = 'enquiry';
 CREATE UNIQUE INDEX IF NOT EXISTS apartment_pending_block_email_idx
   ON apartment_requests (project_id, apartment_id, email) WHERE review_status = 'pending';
+CREATE INDEX IF NOT EXISTS hotspots_scene_order_idx ON hotspots (project_id, section_id, created_at, id);
+CREATE INDEX IF NOT EXISTS apartment_requests_project_order_idx ON apartment_requests (project_id, created_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS studio_sessions_expiry_idx ON studio_sessions (expires_at);
 DROP INDEX IF EXISTS apartment_open_block_email_idx;
 ALTER TABLE apartment_requests DROP CONSTRAINT IF EXISTS apartment_requests_project_id_apartment_id_email_key;

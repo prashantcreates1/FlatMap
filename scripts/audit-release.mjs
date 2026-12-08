@@ -87,9 +87,14 @@ try {
   await request('/api/auth/bootstrap', { method: 'POST', data: { ...adminLogin, name: 'Test Admin' }, expected: 409 });
   await request('/api/auth/password', { method: 'PUT', cookie: oldAdmin, data: { currentPassword: 'incorrect', newPassword }, expected: 400 });
   await request('/api/auth/password', { method: 'PUT', cookie: oldAdmin, data: { currentPassword: password, newPassword }, expected: 204 });
-  await request('/api/projects', { cookie: oldAdmin, expected: 401 });
+  const denied = await request('/api/projects', { cookie: oldAdmin, expected: 401 });
+  assert.equal(denied.headers.get('cache-control'), 'no-store');
+  assert.equal(denied.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
   await request('/api/auth/login', { method: 'POST', data: adminLogin, expected: 401 });
   const admin = await session('login', { ...adminLogin, password: newPassword });
+  const privateProjects = await request('/api/projects', { cookie: admin });
+  assert.equal(privateProjects.headers.get('cache-control'), 'no-store');
+  await request('/api/projects', { cookie: admin, headers: { Origin: 'https://example.invalid' }, expected: 403 });
 
   async function createMember(name, role) {
     const username = role + '.' + name.toLowerCase();
@@ -143,7 +148,10 @@ try {
   assert.equal(range.headers.get('content-range'), 'bytes 12-15/16');
   assert.match(range.headers.get('cache-control'), /private/);
   await range.arrayBuffer();
-  await request('/api/media/' + videoId, { headers: { Range: 'bytes=100-' }, cookie: editor.cookie, expected: 416 });
+  for (const invalid of ['bytes=100-', 'bytes=-0', 'bytes=-9007199254740992', 'bytes=0-9007199254740992']) {
+    const rejected = await request('/api/media/' + videoId, { headers: { Range: invalid }, cookie: editor.cookie, expected: 416 });
+    assert.equal(rejected.headers.get('content-range'), 'bytes */16');
+  }
   const outlineId = crypto.randomUUID();
   const outline = { kind: 'Unit', label: 'Apartment ' + apartment.name, targetId: apartment.id, points: [[50,50],[950,50],[950,950],[50,950]] };
   const changes = scene(floor.id) + '/hotspots/changes';

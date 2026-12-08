@@ -9,18 +9,20 @@ import { appearanceColors, ProjectAppearanceSettings } from './project-appearanc
 import { defaultInventoryPalette, defaultProjectAppearance, towerLayoutKey } from '../shared/model.ts';
 import { TourPackagePicker } from './tour-package-picker.tsx';
 import { apartmentImagePresentation, ApartmentImageSettings, ApartmentVisitor, BlockFormDashboard, FloorNavigator } from './apartment-visitor.tsx';
-import { Fragment, StrictMode, useEffect, useRef, useState } from 'react';
+import { Fragment, lazy, StrictMode, Suspense, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { ApartmentDetailsUpdate, BlockForm, InventoryPalette, Hotspot, NewFloor, Project, ProjectAppearance, ProjectDetail, Section, Status, Structure, TowerDetails, VisitorIntro } from '../shared/model.ts';
 import { FloorForm, Inventory, StructureForm, TowerTools } from './structure.tsx';
 import { ScenePicker, sceneName, sceneNameKey, sceneOrder } from './scene-picker.tsx';
 import { emptyFilters } from './visitor-filters.ts';
-import { Workspace, type PreparedScene } from './workspace.tsx';
+import type { PreparedScene } from './workspace.tsx';
 import './style.css';
 import './studio.css';
 
 import { api, errorMessage, json } from './api.ts';
+
+const Workspace = lazy(() => import('./workspace.tsx').then(module => ({ default: module.Workspace })));
 
 function App() {
   const params = new URLSearchParams(window.location.search);
@@ -1555,6 +1557,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
           </form>
         </details>
       </Fragment>}
+      <Suspense fallback={<p role="status">Loading scene…</p>}>
       <Workspace key={section.id + preview} section={section} appearance={appearance} palette={palette} sections={sections} onVisitorFrame={setVisitorFrame} path={path + '/sections/' + section.id}
         preparedScene={preview && preparedScene?.id === section.id ? preparedScene : undefined}
         towerSettingsBusy={busy}
@@ -1595,6 +1598,7 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
         }} onDraftChange={onDraftChange} onRotate={preview && playableAngles.length > 1 ? stepAngle : undefined} onNavigate={target => navigateTrail(items => [...items, target])}
         onImage={imageId => setProject(project => project && { ...project, sections: project.sections.map(item =>
           item.id === section.id ? { ...item, imageId } : item) })} />
+      </Suspense>
       {preview && <footer className="visitor-actions">
         {appearance.compassPlacement === 'bottom-left' && compass && <div className="visitor-compass-left">{compass}</div>}
         {showTowerPicker && (towers.length > 5 ? <details key={base?.id} className="visitor-tower-picker" {...visitorPanelAttributes(gallery.openByDefault?.exploreTowers)}>

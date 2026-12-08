@@ -32,3 +32,9 @@ The studio supports tower and floor authoring, linked flat status overlays, proj
 ## Verified Windows preview
 
 The Windows x64 package includes Node.js and PostgreSQL. It was built from the renamed FlatMap source and tested with a fresh temporary profile and database. SHA-256 for FlatMap.exe is `9466f614acc27121d5f5a72c4b3a14c37be08b3b1affb0f1b50764da84696e62`.
+
+## FlatMap 0.1.2 verification
+
+The 9 December 2026 production build reduced the initial JavaScript chunk from 179.93 KiB to 147.86 KiB gzip by deferring the scene workspace. The PostgreSQL, Chrome, and Edge release audits passed. Browser checks covered phone, tablet, and desktop layouts at seven viewport sizes, alongside public navigation, admin approvals, and sales requests. Dependency auditing reported no known advisories for the locked dependency graph at the time of the check.
+
+This release adds no-store API defaults with overrides for validated media caching, strips query strings from request logs, bounds rate-limit state, and rejects invalid video byte ranges. The Windows x64 executable passed a fresh-profile smoke test. SHA-256 for FlatMap-0.1.2.exe is 2e7517ee79fdfe7bb91cc875fc77fa98c7f71d9528bdb29dbb0d87d88ed4536e.

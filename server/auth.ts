@@ -50,12 +50,23 @@ export async function projectAccess(pool: pg.Pool, user: StudioUser | null, proj
 export function registerAuth(app: FastifyInstance, pool: pg.Pool) {
   app.decorateRequest('studioUser', null);
   const attempts = new Map<string, { count: number; expires: number }>();
+  const attemptWindow = 15 * 60_000;
+  let nextCleanup = 0;
   function limited(key: string, max: number) {
     const now = Date.now();
-    if (attempts.size > 1000) for (const [id, entry] of attempts) if (entry.expires <= now) attempts.delete(id);
+    if (now >= nextCleanup) {
+      for (const [id, entry] of attempts) if (entry.expires <= now) attempts.delete(id);
+      nextCleanup = now + 60_000;
+    }
     const entry = attempts.get(key);
-    if (!entry || entry.expires <= now) { attempts.set(key, { count: 1, expires: now + 15 * 60000 }); return false; }
-    return ++entry.count > max;
+    if (entry && entry.expires > now) {
+      if (entry.count >= max) return true;
+      entry.count++;
+      return false;
+    }
+    if (!entry && attempts.size >= 4096) return true;
+    attempts.set(key, { count: 1, expires: now + attemptWindow });
+    return false;
   }
 
   app.addHook('onRequest', async (req, reply) => {
@@ -98,6 +109,8 @@ export function registerAuth(app: FastifyInstance, pool: pg.Pool) {
     return reply.code(403).send({ message: 'This account does not have access to that action.' });
   });
 
+  const secureCookie = process.env.STUDIO_SECURE_COOKIES === '1' ? '; Secure' : '';
+
   async function startSession(user: StudioUser, reply: import('fastify').FastifyReply, expectedHash?: string) {
     const token = randomBytes(32).toString('hex');
     await pool.query('DELETE FROM studio_sessions WHERE expires_at <= now()');
@@ -108,7 +121,7 @@ export function registerAuth(app: FastifyInstance, pool: pg.Pool) {
     if (!rowCount) return reply.code(401).send({ message: 'Sign in again with your current credentials.' });
     return reply.header('Cache-Control', 'no-store')
       .header('Set-Cookie', cookieName + '=' + token + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800' +
-        (process.env.STUDIO_SECURE_COOKIES === '1' ? '; Secure' : '')).send({ user });
+        secureCookie).send({ user });
   }
 
   async function changeAccount(user: string, field: 'enabled' | 'password_hash', value: boolean | string, expectedHash?: string) {
@@ -167,7 +180,7 @@ export function registerAuth(app: FastifyInstance, pool: pg.Pool) {
   app.post('/api/auth/logout', async (req, reply) => {
     const token = req.headers.cookie?.match(/(?:^|;\s*)studio_session=([a-f0-9]{64})(?:;|$)/)?.[1];
     if (token) await pool.query('DELETE FROM studio_sessions WHERE token_hash = $1', [hashToken(token)]);
-    return reply.header('Set-Cookie', cookieName + '=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0').code(204).send();
+    return reply.header('Set-Cookie', cookieName + '=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0' + secureCookie).code(204).send();
   });
 
   app.put('/api/auth/password', async (req, reply) => {

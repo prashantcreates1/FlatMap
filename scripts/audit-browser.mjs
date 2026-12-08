@@ -78,9 +78,10 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
       return until(`${sceneImage}?.alt === ${JSON.stringify(name)} && ${sceneImage}.naturalWidth > 0`);
     };
     async function widths(view) {
-      for (const [width, height] of [[360,800], [768,1024], [844,390], [1440,900]]) {
-        await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+      for (const [width, height] of [[320,640], [360,800], [390,844], [768,1024], [844,390], [1024,768], [1440,900]]) {
+        await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 || height < 500 });
         await wait(125);
+        assert.equal(await run('innerWidth'), width, view + ' viewport widened beyond its target');
         assert.ok(await run('document.documentElement.scrollWidth<=innerWidth+1'), view + ' overflow at ' + width + '×' + height);
       }
     }
@@ -356,7 +357,7 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await click(button('Enquiries'));
     await until('!!(' + button('Approve block') + ')');
     await widths('Admin enquiry approvals');
-    console.log('PASS Chrome public navigation, sales Block Now, admin screens, and responsive overflow checks at four viewport sizes');
+    console.log('PASS Chromium public navigation, sales Block Now, admin screens, and responsive overflow checks at seven viewport sizes');
   } finally {
     socket?.close();
     if (browser.exitCode === null) {

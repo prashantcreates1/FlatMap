@@ -20,7 +20,14 @@ const connectionString = process.env.DATABASE_URL;
 if (!connectionString) throw new Error('DATABASE_URL is required. Run npm run db:setup.');
 const pool = new pg.Pool({ connectionString, connectionTimeoutMillis: 5000 });
 const media = localMediaStore(resolve('.local/media'));
-const app = Fastify({ logger: true, requestTimeout: 30_000 });
+const app = Fastify({
+  logger: {
+    serializers: {
+      req: request => ({ method: request.method, url: request.url?.split('?')[0] }),
+    },
+  },
+  requestTimeout: 30_000,
+});
 const id = z.uuid();
 const studioPort = Number(process.env.STUDIO_PORT ?? 4310);
 const allowedHosts = new Set(['127.0.0.1:5173', '127.0.0.1:' + studioPort]);
@@ -28,7 +35,10 @@ const allowedOrigins = new Set([...allowedHosts].map(host => 'http://' + host));
 
 app.addHook('onClose', async () => pool.end());
 app.addHook('onRequest', async (req, reply) => {
-  reply.header('X-Content-Type-Options', 'nosniff').header('X-Frame-Options', 'DENY');
+  reply.header('X-Content-Type-Options', 'nosniff')
+    .header('X-Frame-Options', 'DENY')
+    .header('Referrer-Policy', 'strict-origin-when-cross-origin');
+  if (req.url.startsWith('/api/')) reply.header('Cache-Control', 'no-store');
   const publicTourNavigation = req.method === 'GET' && req.headers['sec-fetch-mode'] === 'navigate' &&
     req.headers['sec-fetch-dest'] === 'document' && req.url.startsWith('/?tour=');
   if (!allowedHosts.has(req.headers.host ?? '') ||
@@ -1142,9 +1152,15 @@ app.get('/api/media/:media', async (req, reply) => {
     reply.header('Accept-Ranges', 'bytes');
     if (req.headers.range) {
       const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
-      const start = range?.[1] ? Number(range[1]) : Math.max(0, size - Number(range?.[2]));
-      const end = range?.[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
-      if (!range || (!range[1] && !range[2]) || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= size || start > end) {
+      const first = range?.[1] ? Number(range[1]) : undefined;
+      const last = range?.[2] ? Number(range[2]) : undefined;
+      if (!range || (first === undefined && last === undefined) ||
+          (first !== undefined && !Number.isSafeInteger(first)) || (last !== undefined && !Number.isSafeInteger(last))) {
+        return reply.code(416).header('Content-Range', 'bytes */' + size).send();
+      }
+      const start = first ?? Math.max(0, size - (last ?? 0));
+      const end = first !== undefined && last !== undefined ? Math.min(size - 1, last) : size - 1;
+      if (start >= size || start > end) {
         return reply.code(416).header('Content-Range', 'bytes */' + size).send();
       }
       return reply.code(206).type(record.mime).header('Content-Range', 'bytes ' + start + '-' + end + '/' + size)
