@@ -6,7 +6,7 @@ import { writeFile } from 'node:fs/promises';
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-export async function verifyBrowser({ origin, directory, debugPort, project, tower, angle, floor, apartment, adminLogin, salesLogin }) {
+export async function verifyBrowser({ origin, directory, debugPort, project, tower, angle, floor, apartment, adminLogin, salesLogin, setAvailability }) {
   const browser = spawn(process.env.STUDIO_AUDIT_BROWSER, [
     '--headless', '--no-first-run', '--disable-gpu', '--remote-debugging-port=' + debugPort,
     '--user-data-dir=' + join(directory, 'browser-check'), 'about:blank',
@@ -274,6 +274,22 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await click(button('Enquire about this flat'));
     await until('!!' + selector('dialog[open]'));
     await widths('Public enquiry dialog');
+    await run(`document.querySelector('dialog[open] input[name=firstName]').value = 'Browser';
+      document.querySelector('dialog[open] input[name=lastName]').value = 'Enquiry';
+      document.querySelector('dialog[open] input[name=email]').value = 'browser-enquiry@example.invalid';
+      document.querySelector('dialog[open] input[name=phone]').value = '+919000000000';`);
+    await click(button('Send enquiry'));
+    await until(`/^[a-f0-9-]{36}$/.test(document.querySelector('dialog[open] .request-receipt code')?.textContent ?? '')`);
+    await click(selector('dialog[open] button[aria-label="Close request form"]'));
+    await click(button('Enquire about this flat'));
+    await until(`document.querySelector('dialog[open] input[name=email]')?.value === ''`);
+    await click(selector('dialog[open] button[aria-label="Close request form"]'));
+    await setAvailability('Blocked');
+    await run('window.dispatchEvent(new Event("focus"))');
+    await until(`${button('Enquire about this flat')}?.disabled === true && document.querySelector('.apartment-detail-card dd')?.textContent === 'Blocked'`);
+    await setAvailability('Available');
+    await run('window.dispatchEvent(new Event("focus"))');
+    await until(`${button('Enquire about this flat')}?.disabled === false`);
 
     await send('Page.navigate', { url: origin });
     await until('!!' + selector('#auth-intro-heading'));

@@ -8,4 +8,4 @@ Use Node.js 24 or newer. On Windows run `npm.cmd ci` and `npm.cmd run build`. Ru
 
 Keep apartment IDs and availability consistent across all views and angles. Check inventory writes and request approvals against project membership and role permissions. Preserve transactional behavior when multiple requests target the same flat. Keep customer and attribution records within authorized routes.
 
-Keep environment credentials, database clusters, local media, backups, real customer details, and unredacted session logs out of commits. Document model and reasoning effort only when verified. Keep original build work and challenge-period work identifiable in commit history and the evidence pack.
+Keep environment credentials, database clusters, local media, real project backups, real customer details, and unredacted session logs out of commits. Document model and reasoning effort only when verified. Keep original build work and challenge-period work identifiable in commit history and the evidence pack.

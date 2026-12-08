@@ -114,6 +114,7 @@ try {
     data: { name: 'Release verification', towers: [sameTower('Tower A'), sameTower('Tower B')] } });
   const privateProject = await json('/projects', { method: 'POST', cookie: admin, expected: 201, data: { name: 'Private' } });
   const path = '/projects/' + project.id;
+  const publicInventory = '/viewer' + path + '/inventory';
   await request('/api/projects/' + privateProject.id, { cookie: editor.cookie, expected: 404 });
   await request('/api/projects/' + privateProject.id + '/publish', { method: 'PUT', cookie: editor.cookie, data: { published: true }, expected: 404 });
   for (const account of [sales, otherSales]) {
@@ -206,6 +207,7 @@ try {
     headers: { 'Content-Type': 'application/zip', 'X-Upload-Filename': 'virtual-tour.zip' } });
   await json(path + '/tour', { method: 'PUT', cookie: editor.cookie, data: { tourUrl: vr.url } });
   await request('/api/viewer' + path, { expected: 404 });
+  await request('/api' + publicInventory, { expected: 404 });
   await request('/api/media/' + media.imageId, { expected: 404 });
   assert.equal((await fetch(vr.url)).status, 404);
   assert.equal((await fetch(vr.url, { headers: { Cookie: editor.cookie } })).status, 200);
@@ -227,6 +229,9 @@ try {
   assert.equal((await fetch(vr.url)).status, 200);
   console.log('PASS restricted media and VR, editor-scoped publishing, cross-site public tour navigation');
 
+  const initialAvailability = await json(publicInventory);
+  assert.ok(initialAvailability.length > 0);
+  assert.ok(initialAvailability.every(unit => Object.keys(unit).sort().join(',') === 'id,inventoryStatus'));
   const leadPath = '/viewer' + path + '/apartments/' + apartment.id + '/requests';
   const lead = { firstName: 'Test', lastName: 'Customer', email: 'test@example.invalid', phone: '+919000000000', channelPartner: 'Example Partner' };
   await request('/api' + leadPath, { method: 'POST', data: { ...lead, requestBlock: true }, expected: 403 });
@@ -249,6 +254,7 @@ try {
   const decisions = await Promise.all(pending.map(item => decide(item.id, admin, [200,409])));
   assert.deepEqual(decisions.map(item => item.status).sort(), [200,409]);
   assert.equal((await json(path, { cookie: admin })).sections.find(item => item.id === apartment.id).inventoryStatus, 'Blocked');
+  assert.equal((await json(publicInventory)).find(item => item.id === apartment.id).inventoryStatus, 'Blocked');
   const approved = (await json(path + '/apartment-requests?reviewStatus=approved', { cookie: admin }))[0];
   await json(path + '/inventory', { method: 'PUT', cookie: admin, data: { apartments: [apartment.id], status: 'Available' } });
   const requester = approved.salesCode === sales.user.referralCode ? sales : otherSales;
@@ -344,10 +350,14 @@ try {
       origin, directory, debugPort: await freePort(), project,
       floor, apartment, tower, angle, adminLogin: { ...adminLogin, password: newPassword },
       salesLogin: { username: sales.user.username, password },
+      setAvailability: status => json(path + '/inventory', {
+        method: 'PUT', cookie: admin, data: { apartments: [apartment.id], status },
+      }),
     });
   }
   await json(path + '/publish', { method: 'PUT', cookie: editor.cookie, data: { published: false } });
   await request('/api/viewer' + path, { expected: 404 });
+  await request('/api' + publicInventory, { expected: 404 });
   await request('/api/media/' + videoId, { headers: { Range: 'bytes=0-3' }, expected: 404 });
   assert.equal((await fetch(vr.url)).status, 404);
   console.log('PASS backup restore, unpublished by default, filename and VR preservation, media access after unpublish');

@@ -1,19 +1,18 @@
 # FlatMap judge guide
 
-FlatMap lets property sales teams manage flat availability on the same interactive plans buyers use to explore a project. A salesperson's request carries their attribution. An administrator can approve a request and block the apartment atomically, even when two people have requested the same flat.
+FlatMap is a property marketing and sales studio by Prashant Nighojakar. It brings location and amenities, interactive tower views, flat availability, and sales requests into one workflow.
 
-## Start the preview
+## Run the Windows release
 
-1. Download **FlatMap-0.1.2-Compact.exe** and **Juniper-Court-Demo.tour-project.zip** from the [GitHub preview release](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview).
-2. Run the executable on 64-bit Windows with .NET Framework 4.8 and the x64 Visual C++ runtime. Keep the launcher window open. Create the first administrator if prompted.
-3. On the project list, select **Open project backup** and choose the ZIP. Open **Juniper Court Demo**, then select **Preview project**. The backup contains fictional diagrams and unit states. It has no user accounts or enquiries.
-4. Open **Juniper Tower**, **Level 12**, then **1201**. Compare it with **1202**, which is on hold, and **1203**, which is sold. The colored outlines come from each apartment's inventory record.
-5. Return to the editor. Open **Apartment inventory**, select **1201**, and set it to **Blocked**. Reopen the preview and check the updated outline. Set it back to **Available** before exercising requests.
+1. Download **FlatMap-0.3.1.exe** from the [judge release](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.3.1-preview). Use 64-bit Windows with .NET Framework 4.8 and the x64 Visual C++ runtime.
+2. Run the executable and keep its launcher window open. Create the first administrator if prompted. Click **Getting started → Open sample project** to import Juniper Court. The sample contains fictional diagrams, landmarks, and unit states.
+3. Open **Tour setup** to see how the opening sequence, map library, gallery, and appearance are configured. Click **Preview project** to see the visitor version.
 
-## Show sales and buyer views
+## Follow one flat from marketing to approval
 
-From **Team access**, create a Sales account and assign it to Juniper Court Demo. Sign in as that account in a separate browser profile. Open the project's Sales inventory, then use **Block now** on **1201** with explicitly fictional buyer details, such as `buyer@example.invalid`. In the admin window, open **Block Now forms → Enquiries**, review attribution, and approve the request.
+1. Open the location scene. Use **Location & Connectivity** to explore the transit landmark and animated approach road. Open **Gallery** to browse the neighborhood and project images.
+2. Open Juniper Court, choose **Juniper Tower**, and change the render angle. Open **Level 12** and compare **1201 Available**, **1202 Hold**, and **1203 Sold**.
+3. Publish the tour in **Project settings**. In **Team access**, create a Sales account and assign it to the project. Open that account in a separate browser profile. Use its tour link to submit a fictional enquiry or use **Block now** from Sales inventory to request a block. Keep the request ID from the receipt.
+4. In the admin window, open **Block Now forms → Enquiries**. Search by request ID and verify the sales attribution. Approve the block and check the visitor view updates without reopening the tour. A visible tour refreshes availability every 15 seconds and on focus.
 
-Use **Project settings → Publish tour** to open the visitor link in a private browser window on the same computer. Visitors can see availability and use the enquiry form. Sales accounts and private request details stay behind sign-in. The preview uses the local Windows studio, so the visitor URL points to this computer.
-
-For repeatable evidence of two competing approvals, run `node scripts/audit-release.mjs` after starting the development database and building the app. The audit expects one approval to succeed and the other to return a conflict, then checks that the apartment is blocked and can be requested again after release. The main Evidence Pack links the implementation and release results.
+The Windows release runs on the judge's computer. Its visitor link is local to that computer. The release audit also stages two competing approvals and checks that only one succeeds, then verifies that the apartment can receive requests again when released. See the [Codex Evidence Pack](CODEX-EVIDENCE.md) for technical evidence and eligibility details.

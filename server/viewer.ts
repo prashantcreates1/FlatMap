@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
 import { z } from 'zod';
-import type { Hotspot, ProjectDetail } from '../shared/model.ts';
+import type { Hotspot, ProjectDetail, Section } from '../shared/model.ts';
 import { hotspotColumns, sectionColumns } from './records.ts';
 
 const projectParams = z.object({ project: z.uuid() });
@@ -17,6 +17,13 @@ export function registerViewer(app: FastifyInstance, pool: pg.Pool) {
       'FROM projects p WHERE p.id = $1', [project]);
     if (!manifest) return reply.code(404).send({ message: 'Project not found.' });
     return reply.header('Cache-Control', 'no-store').send(manifest);
+  });
+
+  app.get('/api/viewer/projects/:project/inventory', async req => {
+    const { project } = projectParams.parse(req.params);
+    const { rows } = await pool.query<Pick<Section, 'id' | 'inventoryStatus'>>(
+      `SELECT id, inventory_status AS "inventoryStatus" FROM sections WHERE project_id = $1 AND kind = 'Unit'`, [project]);
+    return rows;
   });
 
   app.get('/api/viewer/projects/:project/scenes/:section', async (req, reply) => {

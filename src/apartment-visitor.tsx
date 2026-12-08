@@ -90,19 +90,24 @@ export function ApartmentVisitor({ apartment, sections, palette, projectPath, se
       </dl>
       <div className="apartment-card-actions">
         <button type="button" disabled={!canBlock} aria-describedby={!canBlock ? 'block-availability-note' : undefined}
-          onClick={() => dialog.current?.showModal()}>{salesDesk ? 'Block now' : 'Enquire about this flat'}</button>
+          onClick={() => {
+            setReceipt(undefined);
+            setError('');
+            dialog.current?.showModal();
+          }}>{salesDesk ? 'Block now' : 'Enquire about this flat'}</button>
         {apartmentTour
           ? <a className="visitor-accent" href={apartmentTour} target="_blank" rel="noopener noreferrer">VR tour ↗</a>
           : <button type="button" disabled title="No VR tour link has been added">VR tour</button>}
       </div>
-      {!canBlock && <p className="block-availability-note" id="block-availability-note">Block requests are open for available apartments.</p>}
+      {!canBlock && <p className="block-availability-note" id="block-availability-note">
+        {salesDesk ? 'Block requests are open for available apartments.' : 'This apartment is currently unavailable.'}</p>}
     </section>
-    <dialog ref={dialog} className={'apartment-request-dialog' + (apartment.unitPlanId ? ' has-unit-plan' : '')} aria-labelledby="apartment-request-title">
+    <dialog ref={dialog} onCancel={event => { if (pending) event.preventDefault(); }} className={'apartment-request-dialog' + (apartment.unitPlanId ? ' has-unit-plan' : '')} aria-labelledby="apartment-request-title">
       <div className="apartment-request-header"><div>
         <h2 id="apartment-request-title">Unit {apartment.name} <span className="block-unit-status"><i className="status-dot" style={{ background: palette[apartment.inventoryStatus] }} />{status}</span></h2>
         <p>{[tower?.name, currentFloor && sceneName(currentFloor)].filter(Boolean).join(' · ')}</p>
       </div>
-        <button aria-label="Close request form" onClick={() => dialog.current?.close()}>✕</button></div>
+        <button aria-label="Close request form" disabled={pending} onClick={() => dialog.current?.close()}>✕</button></div>
       {receipt ? <div className="request-receipt" role="status">
         <p>{salesDesk ? 'Block request sent to the admin for approval.' : 'Enquiry received. The sales team can review it.'}</p>
         {receipt.requestId && <p>Request ID <code>{receipt.requestId}</code></p>}

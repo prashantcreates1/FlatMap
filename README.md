@@ -2,7 +2,7 @@
 
 Created by Prashant Nighojakar.
 
-[Judge guide](JUDGE-GUIDE.md) | [Codex Evidence Pack](CODEX-EVIDENCE.md)
+[Windows judge release](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.3.1-preview) · [Judge guide](JUDGE-GUIDE.md) · [Codex Evidence Pack](CODEX-EVIDENCE.md)
 
 New to FlatMap? Select **Getting started** after signing in. Administrators can choose **Open sample project** to import the bundled Juniper Court example with fictional floor plans and inventory.
 
@@ -30,9 +30,9 @@ npm.cmd run dev
 
 Open [the local studio](http://127.0.0.1:5173). Use the numeric loopback address. Vite listens on port 5173 and proxies API requests to Fastify on port 4310. Run `npm.cmd run db:setup` again if the local database has stopped. If PostgreSQL is installed in a different location, set `$env:POSTGRES_BIN` to the full path to its `bin` folder first.
 
-A fresh install starts with an empty workspace. The optional Juniper Court sample demonstrates a fictional location map, gallery, rotating tower views, and flat availability. The executable contains the application and bundled runtimes. The database and media are stored locally outside the executable.
+A fresh install starts with an empty workspace. The optional Juniper Court sample demonstrates a fictional location map, gallery, rotating tower views, and flat availability. The executable contains the app, fictional sample assets, Node.js, and PostgreSQL. Your projects and customer data are stored in the local studio profile.
 
-On first sign-in, create the administrator. Existing projects appear in that account automatically. Use **Team access** to create Editor and Sales accounts and assign projects. **Project settings → Publish tour** enables the public tour link. Sales accounts get a separate project link that attributes enquiries to their sales ID. Publication currently shows the live project, so edits to a published project are visible immediately.
+On first sign-in, create the administrator. Existing projects appear in that account automatically. Use **Team access** to create Editor and Sales accounts and assign projects. **Project settings → Publish tour** enables the public tour link. Sales accounts get a separate project link that attributes enquiries to their sales ID. Published tours load the current project when opened. A visible tour refreshes apartment availability every 15 seconds and when the window regains focus. Reload the tour after changing scenes or media.
 
 ### Release checks
 

@@ -627,6 +627,48 @@ function ProjectView({ id, canLeave, onDraftChange, onClose, onRenamed, onDelete
     return () => controller.abort();
   }, [path, publicView]);
 
+  useEffect(() => {
+    if (!publicView) return;
+    const controller = new AbortController();
+    let checking = false;
+    async function refreshAvailability() {
+      if (document.hidden || checking) return;
+      checking = true;
+      try {
+        const response = await fetch('/api/viewer' + path + '/inventory', { signal: controller.signal });
+        if (controller.signal.aborted) return;
+        if (response.status === 404) {
+          setViewer(undefined);
+          setError('This tour is no longer available.');
+          return;
+        }
+        if (!response.ok) return;
+        const units: Pick<Section, 'id' | 'inventoryStatus'>[] = await response.json();
+        if (controller.signal.aborted) return;
+        const statuses = new Map(units.map(unit => [unit.id, unit.inventoryStatus]));
+        setViewer(current => {
+          if (!current) return current;
+          const sections = current.sections.map(section => {
+            const inventoryStatus = statuses.get(section.id);
+            return inventoryStatus && inventoryStatus !== section.inventoryStatus ? { ...section, inventoryStatus } : section;
+          });
+          return sections.some((section, index) => section !== current.sections[index]) ? { ...current, sections } : current;
+        });
+      } catch {
+        // Keep the last status during a connection interruption. The API still checks availability.
+      } finally { checking = false; }
+    }
+    const interval = window.setInterval(() => void refreshAvailability(), 15_000);
+    window.addEventListener('focus', refreshAvailability);
+    document.addEventListener('visibilitychange', refreshAvailability);
+    return () => {
+      controller.abort();
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refreshAvailability);
+      document.removeEventListener('visibilitychange', refreshAvailability);
+    };
+  }, [path, publicView]);
+
   async function deleteProject() {
     if (!project || busy || pending !== null) return;
     if (!window.confirm('Permanently delete "' + project.name + '"? Its scenes, outlines, inventory, and uploaded images will be removed. This cannot be undone.')) return;
