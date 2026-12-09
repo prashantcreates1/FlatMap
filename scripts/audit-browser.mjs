@@ -293,8 +293,16 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
 
     await send('Page.navigate', { url: origin });
     await until('!!' + selector('#auth-intro-heading'));
-    await widths('Sign-in');
+    const themeSwitch = selector('.studio-theme-switch');
+    await until(`${themeSwitch}?.getAttribute('aria-pressed') === 'true'`);
+    await widths('Dark sign-in');
     await savePreview('FlatMap-Sign-In.png');
+    await click(themeSwitch);
+    await until(`${themeSwitch}?.getAttribute('aria-pressed') === 'false'`);
+    await send('Page.reload');
+    await until(`${themeSwitch}?.getAttribute('aria-pressed') === 'false'`);
+    assert.equal(await run('document.documentElement.dataset.studioTheme'), 'light');
+    await widths('Light sign-in');
     await signIn(salesLogin);
     await until('!!' + selector('.sales-unit-grid button'));
     await widths('Sales inventory');
@@ -305,6 +313,9 @@ export async function verifyBrowser({ origin, directory, debugPort, project, tow
     await click(button('Sign out'));
 
     await signIn(adminLogin);
+    await until(`${themeSwitch}?.getAttribute('aria-pressed') === 'false'`);
+    await click(themeSwitch);
+    await until(`${themeSwitch}?.getAttribute('aria-pressed') === 'true'`);
     await click(button('Getting started'));
     await until('!!' + selector('.studio-guide[open]'));
     await widths('Getting started guide');

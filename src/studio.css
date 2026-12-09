@@ -407,3 +407,44 @@
   border-color: var(--visitor-line);
   color: var(--visitor-ink);
 }
+
+.auth-brand-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.studio-theme-switch { white-space: nowrap; }
+.studio-theme-switch span { margin-inline-end: .18rem; }
+
+:root:not([data-studio-theme=light]) :is(.studio-shell:not(:has(.visitor-shell)), .studio-auth) {
+  --studio-bg: #12101a;
+  --studio-panel: #1c1827;
+  --studio-raised: #272136;
+  --studio-line: #3f3651;
+  --studio-ink: #f5f0ff;
+  --studio-muted: #c0b6d0;
+  --studio-accent: #cfbdff;
+  --studio-accent-bg: #392c55;
+  --studio-accent-ink: #211736;
+  background-color: var(--studio-bg);
+  color-scheme: dark;
+}
+:root:not([data-studio-theme=light]) .studio-auth {
+  background: radial-gradient(ellipse at 15% 14%, #31244b, transparent 58%), var(--studio-bg);
+}
+:root:not([data-studio-theme=light]) .studio-shell:not(:has(.visitor-shell)) :is(.studio-topbar, .canvas-tools, .team-member-detail, .team-search, .sales-inventory, .inventory-action) {
+  background: var(--studio-panel);
+}
+:root:not([data-studio-theme=light]) .studio-brand,
+:root:not([data-studio-theme=light]) .studio-guide { color: #f5f0ff; }
+:root:not([data-studio-theme=light]) .studio-brand-text small,
+:root:not([data-studio-theme=light]) .studio-guide > p { color: #c0b6d0; }
+:root:not([data-studio-theme=light]) .studio-guide { background: #1c1827; border-color: #3f3651; }
+:root:not([data-studio-theme=light]) .guide-steps li { border-color: #3f3651; }
+:root:not([data-studio-theme=light]) .guide-steps li::marker { color: #cfbdff; }
+:root:not([data-studio-theme=light]) .studio-shell:not(:has(.visitor-shell)) .viewport {
+  background: radial-gradient(#3b324d 1px, transparent 1px) 0 0 / 18px 18px, #151220;
+}
+:root:not([data-studio-theme=light]) :is(.studio-shell:not(:has(.visitor-shell)), .studio-auth) :is(input, textarea)::placeholder {
+  color: #a89dbb;
+}
+:root:not([data-studio-theme=light]) :is(.studio-auth, .studio-shell:not(:has(.visitor-shell))) :is(.auth-error, .error, [role=alert], .danger, .gallery-delete-category) {
+  color: #ffb1c4;
+}
+:root:not([data-studio-theme=light]) .studio-shell:not(:has(.visitor-shell)) .notice { color: #a8e8c8; }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ThemeSwitch } from './studio-theme.tsx';
 import { PlanIllustration } from './getting-started.tsx';
 import { api, errorMessage, json } from './api.ts';
 import type { Project, ProjectDetail, Section } from '../shared/model.ts';
@@ -23,7 +24,7 @@ export function SignIn({ setup, onSignIn }: { setup: boolean; onSignIn(user: Stu
   return <main className="studio-auth">
     <div className="studio-auth-grid">
       <section className="auth-intro" aria-labelledby="auth-intro-heading">
-        <StudioBrand />
+        <div className="auth-brand-row"><StudioBrand /><ThemeSwitch /></div>
         <div className="auth-intro-copy">
           <h1 id="auth-intro-heading">Show the property.<br />Guide the sale.</h1>
           <p>Create a property tour with location maps, galleries, and rotating tower views. Take buyers from the first impression to a flat enquiry and follow each sales request in the studio.</p>

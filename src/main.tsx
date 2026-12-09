@@ -1,3 +1,4 @@
+import { initializeStudioTheme, ThemeSwitch } from './studio-theme.tsx';
 import { GettingStarted, PlanIllustration } from './getting-started.tsx';
 import { SalesDesk, SignIn, StudioBrand, TeamSettings, type StudioUser } from './studio-access.tsx';
 import { MediaFilename } from './media-filename.tsx';
@@ -22,6 +23,8 @@ import './style.css';
 import './studio.css';
 
 import { api, errorMessage, json } from './api.ts';
+
+initializeStudioTheme();
 
 const Workspace = lazy(() => import('./workspace.tsx').then(module => ({ default: module.Workspace })));
 
@@ -144,6 +147,7 @@ function StudioHome({ user, onSignOut }: { user: StudioUser; onSignOut(): Promis
       <StudioBrand />
       <div className="button-row studio-account-actions">
         <span className="studio-identity"><strong>{user.name}</strong><small>{user.role === 'admin' ? 'Administrator' : user.role === 'editor' ? 'Editor' : 'Sales'}</small></span>
+        <ThemeSwitch />
         <button type="button" onClick={() => { setDemoError(''); setGuide(true); }}>Getting started</button>
         <button aria-pressed={account} onClick={() => {
           if (canLeave()) { setAccount(value => !value); setTeam(false); setCreating(false); }
