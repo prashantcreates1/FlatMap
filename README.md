@@ -1,6 +1,6 @@
 # FlatMap
 
-I’m Prashant Nighojakar. I built FlatMap for real estate teams that want to show a project and handle enquiries for specific flats in one place.
+I’m Prashant Nighojakar. I built FlatMap on my own with Codex for real estate teams that want to show a project and handle enquiries for specific flats in one place.
 
 A buyer can start with a project video or neighborhood map, explore the towers and floor plans, and enquire about a flat they like. The sales team can see where the enquiry came from and ask an admin to block the flat.
 
