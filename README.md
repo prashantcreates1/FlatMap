@@ -1,16 +1,16 @@
 # FlatMap
 
-**Property marketing and sales studio for residential developers.** Created by Prashant Nighojakar.
+I’m Prashant Nighojakar. I built FlatMap for real estate teams that want to show a project and handle enquiries for specific flats in one place.
 
-Take a buyer from an opening video or neighborhood map to a specific flat. Show how to reach the project, present amenities and tower views, display availability on the floor plan, and carry the buyer's enquiry or salesperson's block request into the same studio.
+A buyer can start with a project video or neighborhood map, explore the towers and floor plans, and enquire about a flat they like. The sales team can see where the enquiry came from and ask an admin to block the flat.
 
 [Try the demo](#try-the-demo) · [Product guide](USER-GUIDE.md) · [Judge walkthrough](JUDGE-GUIDE.md) · [Codex Evidence Pack](CODEX-EVIDENCE.md) · [Run from source](DEVELOPMENT.md)
 
 ![FlatMap Demo Tour showing two tower renders with color-coded availability over the facade](docs/demo-tour.webp)
 
-## Why build it?
+## Why I built it
 
-A project presentation can show how a property looks while leaving the buyer to ask which flat the image refers to, whether it is still available, and whom to contact. If sales checks and approvals happen separately, the team has to keep them in sync. FlatMap links each visual outline to a flat record and brings requests for that flat into the same workflow.
+I wanted a buyer to be able to click a flat in a project tour, see whether it was available, and ask about that exact flat. I also wanted the sales team to work from the same availability and have a record of who submitted a block request and what the admin decided. That’s why each outline in FlatMap is linked to a flat record.
 
 In Colliers' 2026 India homebuying survey, roughly 75–80% of respondents highlighted unit size and layout, or social infrastructure and connectivity, as top considerations. Zillow's 2025 U.S. prospective-buyer research also found that 33% ranked the floor plan as the most important listing feature, and 20% ranked a 3D or virtual tour first. These are buyer-preference signals. FlatMap's impact on enquiry volume or conversion has yet to be measured. [Colliers India](https://www.colliers.com/en-in/research/homebuying-sentiment-survey-2026) · [Zillow Research](https://www.zillow.com/research/prospective-buyers-consumer-housing-trends-2025/)
 
@@ -26,7 +26,7 @@ In Colliers' 2026 India homebuying survey, roughly 75–80% of respondents highl
 
 ## Try the demo
 
-**[Download Demo Tour (.zip)](https://github.com/prashantcreates1/FlatMap/releases/download/v0.3.1-preview/Demo-Tour.tour-project.zip)**
+This is the project shown above. **[Download Demo Tour (.zip)](https://github.com/prashantcreates1/FlatMap/releases/download/v0.3.1-preview/Demo-Tour.tour-project.zip)**.
 
 1. In FlatMap, sign in as an administrator and select **Open project backup** in the Projects sidebar.
 2. Choose the ZIP as downloaded, then open **Demo Tour → Preview project**.

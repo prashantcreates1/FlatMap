@@ -47,6 +47,12 @@ The owner built the original studio locally using Codex, according to the owner.
 
 The accessible Codex `turn_context` records for the repository import, packaging, audit, security and optimization follow-ups use **`gpt-6.2-sol` with `low` reasoning effort**. The recorded tasks involved focused edits and inspecting executable checks whose results could be verified with a build, test, or checksum. That explains why the chosen effort fit the work. It is a retrospective rationale. We have no contemporaneous model comparison or reasoned escalation record. The original build's model and effort remain unverified, and no historical values were inferred from source files.
 
+## What to show a judge first
+
+1. Open the [supplied Demo Tour](https://github.com/prashantcreates1/FlatMap/releases/download/v0.3.1-preview/Demo-Tour.tour-project.zip) to see the location, towers and availability overlays. Its import and published visitor manifest passed in an isolated test database.
+2. Use the [judge walkthrough](JUDGE-GUIDE.md) to follow an available flat through enquiry, attribution and admin approval.
+3. Compare the [existing-app import](https://github.com/prashantcreates1/FlatMap/commit/424a3af) with the [visitor and sales workflow changes](https://github.com/prashantcreates1/FlatMap/commit/fca77b8) and the [availability and enquiry regression checks](https://github.com/prashantcreates1/FlatMap/commit/73dcb96). These commits establish when the work entered the public repository. Workshop dates are needed to establish contest-window eligibility.
+
 ## Working result and engineering craft · 15 points
 
 The initial JavaScript chunk decreased from 179.93 to 147.86 kB gzip, about 18%, after deferring the workspace until a scene opens. Production build, PostgreSQL integration checks, Chrome and Edge flow checks, and Windows first-launch smoke testing passed. Phone and tablet layouts were checked using emulation. The app runs locally on Windows. See the [judge guide](JUDGE-GUIDE.md) for the installed demo and the acceptance sequence.
