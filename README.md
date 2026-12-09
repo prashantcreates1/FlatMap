@@ -4,7 +4,7 @@ I’m Prashant Nighojakar. I built FlatMap with Codex for real estate teams that
 
 A buyer can start with a project video or neighborhood map, explore the towers and floor plans, and enquire about a flat they like. The sales team can see where the enquiry came from and ask an admin to block the flat.
 
-[Try the demo](#try-the-demo) · [Product guide](USER-GUIDE.md) · [Judge walkthrough](JUDGE-GUIDE.md) · [Codex Evidence Pack](CODEX-EVIDENCE.md) · [Run from source](DEVELOPMENT.md)
+[Try the demo](#try-the-demo) · [Product guide](USER-GUIDE.md) · [Codex Evidence Pack](CODEX-EVIDENCE.md) · [Run from source](DEVELOPMENT.md)
 
 ![FlatMap Demo Tour showing two tower renders with color-coded availability over the facade](docs/demo-tour.webp)
 
@@ -36,6 +36,5 @@ This is the project shown above. **[Download Demo Tour (.zip)](https://github.co
 
 - **Bundled practice project**. Follow the [development setup](DEVELOPMENT.md). Sign in as an administrator and choose **Getting started → Open sample project → Preview project**. Juniper Court opens with a fictional connectivity map and gallery, then leads into tower rotation, floor plans and inventory.
 - **Published Windows build**. Download [FlatMap 0.3.4 for Windows](https://github.com/prashantcreates1/FlatMap/releases/download/v0.3.4-preview/FlatMap-0.3.4.exe), then import the Demo Tour ZIP using **Open project backup**. [Release notes](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.3.4-preview)
-- **Competition walkthrough**. Follow one flat from the opening map through an enquiry, sales attribution and admin approval. [Judge guide](JUDGE-GUIDE.md)
 
 The Windows studio runs locally. A published tour can be previewed from a separate browser profile on the same machine. Sharing it with remote buyers requires a hosted deployment.

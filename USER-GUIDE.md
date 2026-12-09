@@ -1,5 +1,11 @@
 # FlatMap product guide
 
+## Try a sample project
+
+1. Run the [Windows preview](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.3.4-preview), leave the launcher open, and create an administrator if prompted. See the [Windows requirements](DEVELOPMENT.md#windows-executable).
+2. Download the [Demo Tour ZIP](https://github.com/prashantcreates1/FlatMap/releases/download/v0.3.1-preview/Demo-Tour.tour-project.zip), import it with **Open project backup**, and select **Preview project**. Explore the location map, approach roads, tower views and availability overlays.
+3. To practice the sales workflow with fictional data, choose **Getting started → Open sample project**. In Juniper Court, open **Juniper Tower → Level 12** and compare flats **1201**, **1202** and **1203**. Use the sales and admin steps below to try an enquiry or block request.
+
 ## 1. Create the project and set up team access
 
 1. Sign in as an administrator or editor. Enter the project name and choose **Set up project**.
@@ -45,4 +51,4 @@
 4. An administrator opens **Block Now forms → Enquiries**, finds the request by ID or attribution, and approves or rejects it. Approval marks an available flat as **Blocked** and rejects competing pending requests. The app records enquiries, attribution and block decisions. Commission payouts and finalized sale records are outside this preview.
 5. An admin can save a project backup from **Project actions** and reopen it from the Projects sidebar. Use the bundled Juniper Court sample for sharing or demonstration. Real backups can contain customer details and property media.
 
-For a contest demo, use the [judge walkthrough](JUDGE-GUIDE.md). For setup, testing and packaging, see [development](DEVELOPMENT.md).
+For setup, testing and packaging, see the [development guide](DEVELOPMENT.md).
