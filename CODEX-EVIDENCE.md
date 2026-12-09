@@ -6,7 +6,7 @@
 
 **Review date** 9 December 2026, India time
 
-Start with the [judge guide](JUDGE-GUIDE.md), [public commit history](https://github.com/prashantcreates1/FlatMap/commits/main/), and [runnable Windows preview](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.3.1-preview).
+Start with the [judge guide](JUDGE-GUIDE.md), [public commit history](https://github.com/prashantcreates1/FlatMap/commits/main/), and [published runnable Windows preview 0.1.2](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview).
 
 ## Eligibility and provenance
 
@@ -25,7 +25,7 @@ The owner built the original studio locally using Codex, according to the owner.
 
 | Stage | Decision and linked evidence |
 | --- | --- |
-| 1. Understand | Developers, sales teams, and buyers need a shared view of availability. Sales also need a traceable request when two people want the same flat. The problem comes from the entrant's description. External interviews, incident counts, and measured time savings are unavailable. |
+| 1. Understand | Developers, sales teams, and buyers need a shared view of availability. Sales also need a traceable request when two people want the same flat. The problem comes from the entrant's description. The [public README](README.md#why-build-it) cites buyer research on connectivity, unit layout and tour preferences. First-party interviews, incident counts and measured time savings are unavailable. |
 | 2. Plan | Scope the judged journey to one apartment. Start with location and gallery content, explore tower angles, choose a flat and trace its request into admin approval. The [judge guide](JUDGE-GUIDE.md) describes the observable outcome. |
 | 3. Design | Keep stable apartment records separate from per-render outlines so the same flat status can appear on multiple views. The approval transaction locks the unit before reviewing the request to serialize competing approvals. See the [architecture](ARCHITECTURE.md), [schema](server/schema.sql), and [API](server/index.ts). |
 | 4. Implement | The [viewer](server/viewer.ts), [editor](src/workspace.tsx), and [access controls](server/auth.ts) work together. The [performance and hardening commit](https://github.com/prashantcreates1/FlatMap/commit/7535808) shows the later work. The [marketing workflow commit](https://github.com/prashantcreates1/FlatMap/commit/fca77b8) connects tour setup and request IDs. The [demo generator](scripts/demo-project.mjs) builds a fictional location map, gallery, tower and inventory through the standard APIs. |

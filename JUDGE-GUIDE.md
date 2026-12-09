@@ -2,10 +2,10 @@
 
 FlatMap is a property marketing and sales studio by Prashant Nighojakar. It brings location and amenities, interactive tower views, flat availability, and sales requests into one workflow.
 
-## Run the Windows release
+## Open the demo
 
-1. Download **FlatMap-0.3.1.exe** from the [judge release](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.3.1-preview). Use 64-bit Windows with .NET Framework 4.8 and the x64 Visual C++ runtime.
-2. Run the executable and keep its launcher window open. Create the first administrator if prompted. Click **Getting started → Open sample project** to import Juniper Court. The sample contains fictional diagrams, landmarks, and unit states.
+1. To follow this guide with the current features, use the [development setup](DEVELOPMENT.md) or a Windows build of the current source. The [published 0.1.2 preview](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview) includes a runnable executable and matching ZIP for an earlier inventory and approval demo. For that version, import the ZIP using **Open project backup**. Windows builds require 64-bit Windows, .NET Framework 4.8 and the x64 Visual C++ runtime.
+2. If using a Windows executable, run it and keep the launcher window open. Create the first administrator if prompted. Click **Getting started → Open sample project** to import Juniper Court. The sample contains fictional diagrams, landmarks, and unit states.
 3. Open **Tour setup** to see how the opening sequence, map library, gallery, and appearance are configured. Click **Preview project** to see the visitor version.
 
 ## Follow one flat from marketing to approval
