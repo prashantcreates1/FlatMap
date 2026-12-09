@@ -7,6 +7,8 @@ import { defaultProjectAppearance } from '../shared/model.ts';
 import type { ProjectAppearance } from '../shared/model.ts';
 
 const themes = [
+  { name: 'Amethyst', panel: '#241c33', accent: '#d0bcff' },
+  { name: 'Warm paper', panel: '#f8f4ed', accent: '#6043b2' },
   { name: 'Evergreen', panel: '#1b2520', accent: '#a8d5bd' },
   { name: 'Coastal', panel: '#10212b', accent: '#bce9da' },
   { name: 'Warm bronze', panel: '#30251f', accent: '#f4c497' },
