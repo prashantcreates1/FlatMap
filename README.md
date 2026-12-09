@@ -33,7 +33,7 @@ This is the project shown above. **[Download Demo Tour (.zip)](https://github.co
 3. Explore the opening media and Pune location scenes, follow the connectivity roads, then open **Site overview** and choose a tower to see availability overlays and floor navigation.
 
 - **Bundled practice project**. Follow the [development setup](DEVELOPMENT.md). Sign in as an administrator and choose **Getting started → Open sample project → Preview project**. Juniper Court opens with a fictional connectivity map and gallery, then leads into tower rotation, floor plans and inventory.
-- **Published Windows build**. Download the verified 0.1.2 executable and its matching sample ZIP. Open the ZIP from **Open project backup**. The current source contains newer branding and sales improvements. [Windows executable and matching sample](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview)
+- **Published Windows build**. Download [FlatMap 0.3.4 for Windows](https://github.com/prashantcreates1/FlatMap/releases/download/v0.3.4-preview/FlatMap-0.3.4.exe), then import the Demo Tour ZIP using **Open project backup**. [Release notes](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.3.4-preview)
 - **Competition walkthrough**. Follow one flat from the opening map through an enquiry, sales attribution and admin approval. [Judge guide](JUDGE-GUIDE.md)
 
 The Windows studio runs locally. A published tour can be previewed from a separate browser profile on the same machine. Sharing it with remote buyers requires a hosted deployment.

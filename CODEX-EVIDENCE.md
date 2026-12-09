@@ -6,7 +6,7 @@
 
 **Review date** 9 December 2026, India time
 
-Start with the [judge guide](JUDGE-GUIDE.md), [public commit history](https://github.com/prashantcreates1/FlatMap/commits/main/), and [published runnable Windows preview 0.1.2](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview).
+Start with the [judge guide](JUDGE-GUIDE.md), [public commit history](https://github.com/prashantcreates1/FlatMap/commits/main/), and [published runnable Windows preview 0.3.4](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.3.4-preview).
 
 ## Eligibility and provenance
 
