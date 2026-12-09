@@ -6,7 +6,7 @@ Take a buyer from an opening video or neighborhood map to a specific flat. Show 
 
 [Try the demo](#try-the-demo) · [Product guide](USER-GUIDE.md) · [Judge walkthrough](JUDGE-GUIDE.md) · [Codex Evidence Pack](CODEX-EVIDENCE.md) · [Run from source](DEVELOPMENT.md)
 
-![Juniper Court fictional visitor tour showing the project highlight and an animated approach road](docs/juniper-court-tour.png)
+![FlatMap Demo Tour showing two tower renders with color-coded availability over the facade](docs/demo-tour.webp)
 
 ## Why build it?
 
@@ -26,7 +26,13 @@ In Colliers' 2026 India homebuying survey, roughly 75–80% of respondents highl
 
 ## Try the demo
 
-- **Current source**. Follow the [development setup](DEVELOPMENT.md). Sign in as an administrator and choose **Getting started → Open sample project → Preview project**. Juniper Court opens with a fictional connectivity map and gallery, then leads into tower rotation, floor plans and inventory.
+**[Download Demo Tour (.zip)](https://github.com/prashantcreates1/FlatMap/releases/download/v0.3.1-preview/Demo-Tour.tour-project.zip)**
+
+1. In FlatMap, sign in as an administrator and select **Open project backup** in the Projects sidebar.
+2. Choose the ZIP as downloaded, then open **Demo Tour → Preview project**.
+3. Explore the opening media and Pune location scenes, follow the connectivity roads, then open **Site overview** and choose a tower to see availability overlays and floor navigation.
+
+- **Bundled practice project**. Follow the [development setup](DEVELOPMENT.md). Sign in as an administrator and choose **Getting started → Open sample project → Preview project**. Juniper Court opens with a fictional connectivity map and gallery, then leads into tower rotation, floor plans and inventory.
 - **Published Windows build**. Download the verified 0.1.2 executable and its matching sample ZIP. Open the ZIP from **Open project backup**. The current source contains newer branding and sales improvements. [Windows executable and matching sample](https://github.com/prashantcreates1/FlatMap/releases/tag/v0.1.2-preview)
 - **Competition walkthrough**. Follow one flat from the opening map through an enquiry, sales attribution and admin approval. [Judge guide](JUDGE-GUIDE.md)
 
