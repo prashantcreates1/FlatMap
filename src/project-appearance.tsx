@@ -7,6 +7,7 @@ import { defaultProjectAppearance } from '../shared/model.ts';
 import type { ProjectAppearance } from '../shared/model.ts';
 
 const themes = [
+  { name: 'FlatMap', panel: '#0b1930', accent: '#41dfbc' },
   { name: 'Amethyst', panel: '#241c33', accent: '#d0bcff' },
   { name: 'Warm paper', panel: '#f8f4ed', accent: '#6043b2' },
   { name: 'Evergreen', panel: '#1b2520', accent: '#a8d5bd' },
