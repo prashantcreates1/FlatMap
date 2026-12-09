@@ -1,6 +1,6 @@
 # FlatMap
 
-I’m Prashant Nighojakar. I built FlatMap on my own with Codex for real estate teams that want to show a project and handle enquiries for specific flats in one place.
+I’m Prashant Nighojakar. I built FlatMap with Codex for real estate teams that want to show a project and handle enquiries for specific flats in one place.
 
 A buyer can start with a project video or neighborhood map, explore the towers and floor plans, and enquire about a flat they like. The sales team can see where the enquiry came from and ask an admin to block the flat.
 
@@ -10,7 +10,9 @@ A buyer can start with a project video or neighborhood map, explore the towers a
 
 ## Why I built it
 
-I wanted a buyer to be able to click a flat in a project tour, see whether it was available, and ask about that exact flat. I also wanted the sales team to work from the same availability and have a record of who submitted a block request and what the admin decided. That’s why each outline in FlatMap is linked to a flat record.
+I built FlatMap around a simple question a buyer can ask during a property tour: “Is that flat still available?” I wanted buyers to go from exploring the neighborhood and looking at the towers to clicking the exact flat they liked and asking about it.
+
+I wanted the sales team to see the same availability, know where the enquiry came from, and track what happened after someone requested a block. FlatMap connects those steps from the buyer’s first look at a property to the admin’s decision on a specific flat.
 
 In Colliers' 2026 India homebuying survey, roughly 75–80% of respondents highlighted unit size and layout, or social infrastructure and connectivity, as top considerations. Zillow's 2025 U.S. prospective-buyer research also found that 33% ranked the floor plan as the most important listing feature, and 20% ranked a 3D or virtual tour first. These are buyer-preference signals. FlatMap's impact on enquiry volume or conversion has yet to be measured. [Colliers India](https://www.colliers.com/en-in/research/homebuying-sentiment-survey-2026) · [Zillow Research](https://www.zillow.com/research/prospective-buyers-consumer-housing-trends-2025/)
 
